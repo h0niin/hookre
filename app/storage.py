@@ -1,6 +1,5 @@
 import secrets
 
-
 _hooks: dict[str, dict] = {}
 
 

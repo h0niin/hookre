@@ -41,3 +41,8 @@ def get_hook_requests(hook_id: str) -> list[dict] | None:
         return None
     return [_requests[rid] for rid in _hook_requests.get(hook_id, []) if rid in _requests]
 
+
+def clear() -> None:
+    _hooks.clear()
+    _requests.clear()
+    _hook_requests.clear()

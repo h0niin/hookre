@@ -24,7 +24,18 @@ class EventBus:
 
     async def publish(self, hook_id: str, event: dict[str, Any]) -> None:
         for queue in list(self._subs.get(hook_id, ())):
-            queue.put_nowait(event)
+            try:
+                queue.put_nowait(event)
+            except asyncio.QueueFull:
+                while not queue.empty():
+                    try:
+                        queue.get_nowait()
+                    except asyncio.QueueEmpty:
+                        break
+                try:
+                    queue.put_nowait({"type": "resync_required", "hook_id": hook_id})
+                except asyncio.QueueFull:
+                    pass
 
 
 event_bus = EventBus()

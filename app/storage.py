@@ -1,6 +1,5 @@
 import secrets
-from datetime import datetime, timezone
-
+from datetime import UTC, datetime
 
 _hooks: dict[str, dict] = {}
 _requests: dict[str, dict] = {}
@@ -24,7 +23,7 @@ def save_request(hook_id: str, data: dict) -> dict:
     record = {
         "id": request_id,
         "hook_id": hook_id,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         **data,
     }
     _requests[request_id] = record

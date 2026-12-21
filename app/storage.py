@@ -1,24 +1,45 @@
+import json
+import os
 import secrets
 from datetime import UTC, datetime
 
-_hooks: dict[str, dict] = {}
-_requests: dict[str, dict] = {}
-_hook_requests: dict[str, list[str]] = {}
+import redis.asyncio as redis
+
+REDIS_URL = os.getenv("REDIS_URL")
+
+_client: redis.Redis | None = None
 
 
-def create_hook() -> dict:
+def get_client() -> redis.Redis:
+    global _client
+    if _client is None:
+        _client = redis.from_url(REDIS_URL, decode_responses=True)
+    return _client
+
+
+def set_client(client: redis.Redis | None) -> None:
+    global _client
+    _client = client
+
+
+async def close() -> None:
+    if _client is not None:
+        await _client.aclose()
+
+
+async def create_hook() -> dict:
     hook_id = secrets.token_urlsafe(12)
     hook = {"id": hook_id}
-    _hooks[hook_id] = hook
-    _hook_requests[hook_id] = []
+    await get_client().hset(f"hook:{hook_id}", mapping=hook)
     return hook
 
 
-def get_hook(hook_id: str) -> dict | None:
-    return _hooks.get(hook_id)
+async def get_hook(hook_id: str) -> dict | None:
+    data = await get_client().hgetall(f"hook:{hook_id}")
+    return data or None
 
 
-def save_request(hook_id: str, data: dict) -> dict:
+async def save_request(hook_id: str, data: dict) -> dict:
     request_id = secrets.token_urlsafe(12)
     record = {
         "id": request_id,
@@ -26,22 +47,30 @@ def save_request(hook_id: str, data: dict) -> dict:
         "timestamp": datetime.now(UTC).isoformat(),
         **data,
     }
-    _requests[request_id] = record
-    _hook_requests[hook_id].insert(0, request_id)
+    client = get_client()
+    payload = json.dumps(record)
+    async with client.pipeline(transaction=True) as pipe:
+        pipe.set(f"request:{request_id}", payload)
+        pipe.lpush(f"hook:{hook_id}:requests", request_id)
+        await pipe.execute()
     return record
 
 
-def get_request(request_id: str) -> dict | None:
-    return _requests.get(request_id)
+async def get_request(request_id: str) -> dict | None:
+    raw = await get_client().get(f"request:{request_id}")
+    return json.loads(raw) if raw else None
 
 
-def get_hook_requests(hook_id: str) -> list[dict] | None:
-    if hook_id not in _hooks:
+async def get_hook_requests(hook_id: str) -> list[dict] | None:
+    client = get_client()
+    if not await client.exists(f"hook:{hook_id}"):
         return None
-    return [_requests[rid] for rid in _hook_requests.get(hook_id, []) if rid in _requests]
+    ids = await client.lrange(f"hook:{hook_id}:requests", 0, -1)
+    if not ids:
+        return []
+    values = await client.mget([f"request:{rid}" for rid in ids])
+    return [json.loads(v) for v in values if v]
 
 
-def clear() -> None:
-    _hooks.clear()
-    _requests.clear()
-    _hook_requests.clear()
+async def clear() -> None:
+    await get_client().flushdb()

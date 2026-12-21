@@ -13,15 +13,15 @@ router = APIRouter()
 
 @router.post("/api/hooks", status_code=201)
 async def create_hook() -> dict:
-    return storage.create_hook()
+    return await storage.create_hook()
 
 
 @router.api_route("/hook/{hook_id}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"])
 async def receive_hook(hook_id: str, request: Request) -> Response:
-    if storage.get_hook(hook_id) is None:
+    if await storage.get_hook(hook_id) is None:
         raise HTTPException(status_code=404, detail="Hook not found")
     data = await capture.capture_request(request)
-    record = storage.save_request(hook_id, data)
+    record = await storage.save_request(hook_id, data)
     await event_bus.publish(
         hook_id,
         {
@@ -38,7 +38,7 @@ async def receive_hook(hook_id: str, request: Request) -> Response:
 
 @router.get("/api/hooks/{hook_id}/requests")
 async def list_requests(hook_id: str) -> list[dict]:
-    requests = storage.get_hook_requests(hook_id)
+    requests = await storage.get_hook_requests(hook_id)
     if requests is None:
         raise HTTPException(status_code=404, detail="Hook not found")
     return requests
@@ -46,7 +46,7 @@ async def list_requests(hook_id: str) -> list[dict]:
 
 @router.get("/api/requests/{request_id}")
 async def get_request(request_id: str) -> dict:
-    record = storage.get_request(request_id)
+    record = await storage.get_request(request_id)
     if record is None:
         raise HTTPException(status_code=404, detail="Request not found")
     return record
@@ -54,7 +54,7 @@ async def get_request(request_id: str) -> dict:
 
 @router.get("/api/hooks/{hook_id}/events")
 async def hook_events(hook_id: str, request: Request) -> EventSourceResponse:
-    if storage.get_hook(hook_id) is None:
+    if await storage.get_hook(hook_id) is None:
         raise HTTPException(status_code=404, detail="Hook not found")
     queue = event_bus.subscribe(hook_id)
 
@@ -76,7 +76,7 @@ async def hook_events(hook_id: str, request: Request) -> EventSourceResponse:
 
 @router.post("/api/requests/{request_id}/replay")
 async def replay_request(request_id: str, request: Request) -> dict:
-    record = storage.get_request(request_id)
+    record = await storage.get_request(request_id)
     if record is None:
         raise HTTPException(status_code=404, detail="Request not found")
     payload = await request.json()

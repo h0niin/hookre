@@ -6,6 +6,8 @@ from datetime import UTC, datetime
 import redis.asyncio as redis
 
 REDIS_URL = os.getenv("REDIS_URL")
+DATA_TTL_SECONDS = 24 * 60 * 60
+MAX_REQUESTS_PER_HOOK = 100
 
 _client: redis.Redis | None = None
 
@@ -30,7 +32,11 @@ async def close() -> None:
 async def create_hook() -> dict:
     hook_id = secrets.token_urlsafe(12)
     hook = {"id": hook_id}
-    await get_client().hset(f"hook:{hook_id}", mapping=hook)
+    hook_key = f"hook:{hook_id}"
+    async with get_client().pipeline(transaction=True) as pipe:
+        pipe.hset(hook_key, mapping=hook)
+        pipe.expire(hook_key, DATA_TTL_SECONDS)
+        await pipe.execute()
     return hook
 
 
@@ -47,11 +53,15 @@ async def save_request(hook_id: str, data: dict) -> dict:
         "timestamp": datetime.now(UTC).isoformat(),
         **data,
     }
-    client = get_client()
+    hook_key = f"hook:{hook_id}"
+    history_key = f"hook:{hook_id}:requests"
     payload = json.dumps(record)
-    async with client.pipeline(transaction=True) as pipe:
-        pipe.set(f"request:{request_id}", payload)
-        pipe.lpush(f"hook:{hook_id}:requests", request_id)
+    async with get_client().pipeline(transaction=True) as pipe:
+        pipe.set(f"request:{request_id}", payload, ex=DATA_TTL_SECONDS)
+        pipe.lpush(history_key, request_id)
+        pipe.ltrim(history_key, 0, MAX_REQUESTS_PER_HOOK - 1)
+        pipe.expire(history_key, DATA_TTL_SECONDS)
+        pipe.expire(hook_key, DATA_TTL_SECONDS)
         await pipe.execute()
     return record
 

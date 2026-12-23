@@ -1,0 +1,313 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  color: #222;
+  background: #f7f7f7;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: #222;
+  color: #fff;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+h3 {
+  margin: 14px 0 4px;
+  font-size: 13px;
+}
+
+#connection {
+  font-size: 12px;
+}
+
+#connection::before {
+  content: "● ";
+}
+
+#connection.connected {
+  color: #5ee68b;
+}
+
+#connection.disconnected {
+  color: #ff9b9b;
+}
+
+section {
+  padding: 12px 18px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 6px 12px;
+  cursor: pointer;
+  border: 1px solid #999;
+  background: #eee;
+  border-radius: 3px;
+}
+
+button:hover {
+  background: #ddd;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+input[type="text"],
+textarea {
+  padding: 6px 8px;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  font: inherit;
+}
+
+#hook-id-input {
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+#replay-target {
+  width: 100%;
+  max-width: 520px;
+}
+
+textarea {
+  width: 100%;
+  max-width: 520px;
+  display: block;
+  margin: 4px 0 8px;
+  font-family: monospace;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+}
+
+code {
+  word-break: break-all;
+}
+
+.status {
+  margin: 6px 0 0;
+  min-height: 1em;
+  color: #a00;
+}
+
+.status.ok {
+  color: #070;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 44px);
+}
+
+#sidebar {
+  padding: 12px;
+  background: #f0f0f0;
+  border-right: 1px solid #ddd;
+}
+
+#sidebar h2 {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+#new-hook {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+#hook-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+#hook-list li {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+#hook-list li.empty {
+  color: #666;
+  font-size: 12px;
+}
+
+#hook-list .hook-select {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  font-family: monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#hook-list li.selected .hook-select {
+  background: #e4f0ff;
+  border-color: #4a90d9;
+  font-weight: 600;
+}
+
+#hook-list .hook-remove {
+  padding: 2px 7px;
+}
+
+#load-hook {
+  width: 100%;
+}
+
+#workspace {
+  min-width: 0;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(360px, 2fr);
+}
+
+main>section {
+  border-bottom: none;
+}
+
+#history-panel {
+  border-right: 1px solid #ddd;
+}
+
+#history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#history-list li {
+  margin-bottom: 4px;
+}
+
+#history-list button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+}
+
+#history-list button.selected {
+  background: #e4f0ff;
+  border-color: #4a90d9;
+}
+
+#history-list .path {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: monospace;
+}
+
+#history-list .meta {
+  font-size: 11px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.method {
+  display: inline-block;
+  min-width: 54px;
+  text-align: center;
+  padding: 2px 5px;
+  border-radius: 3px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.method-GET {
+  background: #2e7d32;
+}
+
+.method-POST {
+  background: #1565c0;
+}
+
+.method-PUT {
+  background: #ef6c00;
+}
+
+.method-PATCH {
+  background: #6a1b9a;
+}
+
+.method-DELETE {
+  background: #c62828;
+}
+
+.method-HEAD,
+.method-OPTIONS {
+  background: #455a64;
+}
+
+pre {
+  margin: 0 0 8px;
+  padding: 8px;
+  background: #f4f4f4;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 320px;
+  overflow: auto;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+#detail-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+#detail-summary>div {
+  font-family: monospace;
+}
+
+#replay-output.error {
+  color: #a00;
+}

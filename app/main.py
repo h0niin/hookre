@@ -26,6 +26,7 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=[
             "https://hookre.vercel.app",
+            "https://hookre.pages.dev",
         ],
         allow_credentials=False,
         allow_methods=["*"],

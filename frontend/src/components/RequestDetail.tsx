@@ -74,7 +74,7 @@ export function RequestDetail({ record, loading, error, hasSelectedId }: Request
 
   if (!hasSelectedId) {
     return (
-      <section className="surface-hatch-dark flex min-h-[340px] flex-col items-center justify-center p-8 text-center text-cream-surface lg:min-h-0">
+      <section className="surface-hatch-dark flex h-full min-h-0 flex-col items-center justify-center p-8 text-center text-cream-surface">
         <div className="max-w-[380px] space-y-3">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-graphite-border bg-obsidian px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-copper-soft">
             Request inspector
@@ -94,7 +94,7 @@ export function RequestDetail({ record, loading, error, hasSelectedId }: Request
   if (loading && !record) {
     return (
       <section
-        className="flex min-h-[340px] flex-col gap-4 bg-obsidian p-6 lg:min-h-0"
+        className="flex h-full min-h-0 flex-col gap-4 bg-obsidian p-6"
         aria-busy="true"
         aria-label="Loading request details"
       >
@@ -107,7 +107,7 @@ export function RequestDetail({ record, loading, error, hasSelectedId }: Request
 
   if (error || !record || !decoded) {
     return (
-      <section className="surface-hatch-dark flex min-h-[340px] flex-col items-center justify-center gap-2.5 p-8 text-center lg:min-h-0">
+      <section className="surface-hatch-dark flex h-full min-h-0 flex-col items-center justify-center gap-2.5 p-8 text-center">
         <div className="flex h-10 w-10 items-center justify-center rounded-full border border-ember-orange/55 bg-ember-orange/20 text-[#ffb094]">
           <AlertCircle className="h-4 w-4" strokeWidth={1.75} />
         </div>
@@ -122,7 +122,7 @@ export function RequestDetail({ record, loading, error, hasSelectedId }: Request
 
   return (
     <section
-      className="flex min-h-[460px] flex-col overflow-hidden bg-obsidian text-[#e6e1d4] lg:min-h-0"
+      className="flex h-full min-h-0 flex-col overflow-hidden bg-obsidian text-[#e6e1d4]"
       aria-label="Request details"
     >
       {/* IDE chrome header strip */}
@@ -143,9 +143,9 @@ export function RequestDetail({ record, loading, error, hasSelectedId }: Request
 
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-ash-text">
               <span className="tabular-nums">{formatFullTimestamp(record.timestamp)}</span>
-              <span className="text-fog-text">·</span>
+              <span aria-hidden="true">·</span>
               <span className="tabular-nums text-copper-soft">{formatBytes(record.body_size)}</span>
-              <span className="text-fog-text">·</span>
+              <span aria-hidden="true">·</span>
               <span className="max-w-[260px] truncate">
                 {record.content_type || "no content-type"}
               </span>
@@ -175,7 +175,7 @@ export function RequestDetail({ record, loading, error, hasSelectedId }: Request
               <button
                 type="button"
                 onClick={() => setActiveTab("replay")}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-ember-orange px-3.5 py-1.5 text-[12px] font-semibold leading-none text-paper-bright transition-colors hover:bg-ember-hover"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-ember-solid px-3.5 py-1.5 text-[12px] font-semibold leading-none text-paper-bright transition-colors hover:bg-ember-solid-hover"
               >
                 <Play className="h-3 w-3" strokeWidth={2.25} />
                 Replay
@@ -246,7 +246,7 @@ export function RequestDetail({ record, loading, error, hasSelectedId }: Request
         id={`panel-${activeTab}`}
         role="tabpanel"
         aria-labelledby={`tab-${activeTab}`}
-        className="scroll-dark flex-1 overflow-y-auto p-4 sm:p-5"
+        className="scroll-dark min-h-0 flex-1 overflow-y-auto p-4 sm:p-5"
       >
         {activeTab === "overview" && (
           <div className="space-y-5">

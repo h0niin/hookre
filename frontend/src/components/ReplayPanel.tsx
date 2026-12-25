@@ -206,17 +206,18 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
               <span className="shrink-0 font-mono text-[12px] text-copper select-none">&gt;</span>
               <input
                 id="replay-target-url"
+                name="replay-target-url"
                 type="text"
                 value={targetUrl}
                 onChange={(e) => setTargetUrl(e.target.value)}
                 placeholder="http://localhost:9000/webhook"
-                className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-paper-bright placeholder:text-fog-text focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-paper-bright placeholder:text-ash-text focus:outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-ember-orange px-5 py-2.5 text-[13px] font-semibold leading-none text-paper-bright transition-colors hover:bg-ember-hover disabled:cursor-not-allowed disabled:opacity-65"
+              className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-ember-solid px-5 py-2.5 text-[13px] font-semibold leading-none text-paper-bright transition-colors hover:bg-ember-solid-hover disabled:cursor-not-allowed disabled:opacity-65"
             >
               {submitting ? (
                 <>
@@ -236,8 +237,13 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
         <div className="overflow-hidden rounded-[10px] border border-graphite-border bg-ink-black">
           <div className="space-y-2.5 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-medium text-cream-surface">
+              <label
+                htmlFor="replay-override-headers"
+                className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-medium text-cream-surface"
+              >
                 <input
+                  id="replay-override-headers"
+                  name="replay-override-headers"
                   type="checkbox"
                   checked={overrideHeaders}
                   onChange={(e) => setOverrideHeaders(e.target.checked)}
@@ -257,20 +263,27 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
 
             {overrideHeaders && (
               <textarea
+                id="replay-headers-json"
+                name="replay-headers-json"
                 value={headersJson}
                 onChange={(e) => setHeadersJson(e.target.value)}
                 rows={4}
                 placeholder='{"X-Replay": "1", "Content-Type": "application/json"}'
                 aria-label="Custom replay headers JSON"
-                className="scroll-dark w-full rounded-[6px] border border-graphite-border bg-obsidian p-3 font-mono text-[13px] leading-[1.45] text-[#e6e1d4] placeholder:text-fog-text focus:border-copper focus:outline-none"
+                className="scroll-dark w-full rounded-[6px] border border-graphite-border bg-obsidian p-3 font-mono text-[13px] leading-[1.45] text-[#e6e1d4] placeholder:text-ash-text focus:border-copper focus:outline-none"
               />
             )}
           </div>
 
           <div className="space-y-2.5 border-t border-graphite-border p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-medium text-cream-surface">
+              <label
+                htmlFor="replay-override-body"
+                className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-medium text-cream-surface"
+              >
                 <input
+                  id="replay-override-body"
+                  name="replay-override-body"
                   type="checkbox"
                   checked={overrideBody}
                   onChange={(e) => setOverrideBody(e.target.checked)}
@@ -292,12 +305,14 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
 
             {overrideBody && (
               <textarea
+                id="replay-body-text"
+                name="replay-body-text"
                 value={bodyText}
                 onChange={(e) => setBodyText(e.target.value)}
                 rows={5}
                 placeholder="Replacement request body (UTF-8 encoded as base64)"
                 aria-label="Replacement replay body"
-                className="scroll-dark w-full rounded-[6px] border border-graphite-border bg-obsidian p-3 font-mono text-[13px] leading-[1.45] text-[#e6e1d4] placeholder:text-fog-text focus:border-copper focus:outline-none"
+                className="scroll-dark w-full rounded-[6px] border border-graphite-border bg-obsidian p-3 font-mono text-[13px] leading-[1.45] text-[#e6e1d4] placeholder:text-ash-text focus:border-copper focus:outline-none"
               />
             )}
           </div>

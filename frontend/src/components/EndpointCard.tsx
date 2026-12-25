@@ -53,8 +53,8 @@ export function EndpointCard({ hookId }: EndpointCardProps) {
                 <Copy className="h-3 w-3 shrink-0 text-cream-surface/60" strokeWidth={1.5} />
               )}
             </button>
-            <span className="hidden text-[12px] text-cream-surface/60 xl:inline">
-              · GET / POST / PUT / PATCH / DELETE / HEAD / OPTIONS
+            <span className="hidden text-[12px] text-cream-surface/85 xl:inline">
+              GET / POST / PUT / PATCH / DELETE / HEAD / OPTIONS
             </span>
           </div>
 
@@ -90,7 +90,7 @@ export function EndpointCard({ hookId }: EndpointCardProps) {
               "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-semibold leading-none transition-colors",
               copiedUrl
                 ? "bg-moss text-[#c6f6cf]"
-                : "bg-ember-orange text-paper-bright hover:bg-ember-hover",
+                : "bg-ember-solid text-paper-bright hover:bg-ember-solid-hover",
             ].join(" ")}
           >
             {copiedUrl ? (

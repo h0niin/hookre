@@ -62,7 +62,7 @@ export function EmptyWorkspace({
 
           <p className="max-w-[440px] text-[16px] leading-[1.55] text-slate-text">
             Spin up a disposable webhook endpoint, stream incoming requests in real time over SSE,
-            and inspect headers, query parameters, and payloads inside a dedicated dark editor.
+            and inspect headers, query parameters, and payloads inside a dedicated editor.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -70,7 +70,7 @@ export function EmptyWorkspace({
               type="button"
               onClick={onCreateHook}
               disabled={creatingHook}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-ember-orange px-6 py-3 text-[15px] font-semibold leading-none text-paper-bright transition-colors hover:bg-ember-hover disabled:cursor-not-allowed disabled:opacity-65"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-ember-solid px-6 py-3 text-[15px] font-semibold leading-none text-paper-bright transition-colors hover:bg-ember-solid-hover disabled:cursor-not-allowed disabled:opacity-65"
             >
               {creatingHook ? (
                 <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
@@ -85,6 +85,8 @@ export function EmptyWorkspace({
               className="flex min-w-[230px] flex-1 items-center gap-1.5 rounded-full border border-warm-border bg-paper-bright py-1 pl-3.5 pr-1 max-w-[290px] transition-colors focus-within:border-ink-black"
             >
               <input
+                id="empty-workspace-hook-id"
+                name="empty-workspace-hook-id"
                 type="text"
                 value={hookIdInput}
                 onChange={(e) => {
@@ -104,25 +106,25 @@ export function EmptyWorkspace({
               </button>
             </form>
           </div>
-          {error && <p className="text-[12px] font-medium text-ember-orange">{error}</p>}
+          {error && <p className="text-[12px] font-medium text-ember-solid">{error}</p>}
 
           {/* Crisp technical ledger strip */}
-          <div className="grid grid-cols-3 gap-4 border-t border-warm-border/70 pt-5">
+          <div className="grid grid-cols-3 gap-4 border-warm-border/70 pt-5">
             <div>
               <div className="font-mono text-[14px] font-medium text-ink-black">24h</div>
-              <div className="mt-0.5 text-[11px] uppercase tracking-[0.05em] text-fog-text">
+              <div className="mt-0.5 text-[11px] uppercase tracking-[0.05em] text-slate-text">
                 Redis TTL
               </div>
             </div>
             <div>
               <div className="font-mono text-[14px] font-medium text-ink-black">100 req</div>
-              <div className="mt-0.5 text-[11px] uppercase tracking-[0.05em] text-fog-text">
+              <div className="mt-0.5 text-[11px] uppercase tracking-[0.05em] text-slate-text">
                 Per hook
               </div>
             </div>
             <div>
               <div className="font-mono text-[14px] font-medium text-ink-black">1 MiB</div>
-              <div className="mt-0.5 text-[11px] uppercase tracking-[0.05em] text-fog-text">
+              <div className="mt-0.5 text-[11px] uppercase tracking-[0.05em] text-slate-text">
                 Body limit
               </div>
             </div>
@@ -152,7 +154,7 @@ export function EmptyWorkspace({
           <div className="divide-y divide-graphite-border/70 p-4 font-mono text-[13px] leading-[1.55]">
             {ENDPOINT_LINES.map((line, index) => (
               <div key={line.path} className="flex items-baseline gap-3 py-2 first:pt-1 last:pb-1">
-                <span className="w-5 shrink-0 select-none text-right text-[11px] text-fog-text tabular-nums">
+                <span className="w-5 shrink-0 select-none text-right text-[11px] text-ash-text tabular-nums">
                   {index + 1}
                 </span>
                 <span
@@ -162,7 +164,7 @@ export function EmptyWorkspace({
                   {line.method}
                 </span>
                 <span className="min-w-0 flex-1 truncate text-[#e6e1d4]">{line.path}</span>
-                <span className="hidden shrink-0 text-[11px] text-[#7c796e] sm:inline">
+                <span className="hidden shrink-0 text-[11px] text-ash-text sm:inline">
                   {line.note}
                 </span>
               </div>
@@ -170,7 +172,7 @@ export function EmptyWorkspace({
           </div>
 
           {/* Subtle diagonal-hatched lower pane echoing Convex's hero IDE */}
-          <div className="surface-hatch-dark flex items-center justify-between border-t border-graphite-border px-4 py-4">
+          {/* <div className="surface-hatch-dark flex items-center justify-between border-t border-graphite-border px-4 py-4">
             <div className="space-y-1">
               <div className="font-mono text-[11px] uppercase tracking-[0.05em] text-copper-soft">
                 How it works
@@ -182,9 +184,9 @@ export function EmptyWorkspace({
             <span className="ml-4 hidden shrink-0 rounded-full border border-graphite-border bg-ink-black px-2.5 py-1 font-mono text-[10px] text-mint-green sm:inline-flex">
               no mock data
             </span>
-          </div>
+          </div> */}
         </div>
       </div>
-    </div>
+    </div >
   );
 }

@@ -70,10 +70,10 @@ export function Header({ connectionState, activeHookId, onOpenSidebar }: HeaderP
       </div>
 
       <div className="flex shrink-0 items-center gap-2.5">
-        <div className="hidden items-center gap-1.5 rounded-full border border-mist-divider bg-paper-white px-3 py-1 font-mono text-[11px] text-fog-text sm:inline-flex">
+        {/* <div className="hidden items-center gap-1.5 rounded-full border border-mist-divider bg-paper-white px-3 py-1 font-mono text-[11px] text-fog-text sm:inline-flex">
           <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
-          <span>Redis · 24h TTL</span>
-        </div>
+          <span>24h TTL</span>
+        </div> */}
 
         <div
           className={[

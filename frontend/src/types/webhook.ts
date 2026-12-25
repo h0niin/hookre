@@ -9,6 +9,11 @@ export interface SavedHook {
   addedAt: string;
 }
 
+/** Optional filters for GET /api/hooks/{hook_id}/requests */
+export interface RequestFilters {
+  method: string; // "ALL" or an HTTP method
+}
+
 /** Captured request schema returned by /api/hooks/{id}/requests and /api/requests/{id} */
 export interface CapturedRequest {
   id: string;

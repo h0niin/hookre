@@ -69,7 +69,7 @@ export function KeyValueTable({
           "rounded-[10px] border border-dashed px-4 py-8 text-center text-[13px]",
           isDark
             ? "surface-hatch-dark border-graphite-border text-ash-text"
-            : "border-warm-border bg-paper-white text-fog-text",
+            : "border-warm-border bg-paper-white text-slate-text",
         ].join(" ")}
       >
         {emptyMessage}
@@ -118,19 +118,22 @@ export function KeyValueTable({
                 <Search
                   className={[
                     "pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2",
-                    isDark ? "text-fog-text" : "text-ash-text",
+                    "text-ash-text",
                   ].join(" ")}
                   strokeWidth={1.5}
                 />
                 <input
+                  id="key-value-search"
+                  name="key-value-search"
                   type="search"
                   value={filter}
                   onChange={(e) => setFilter(e.target.value)}
                   placeholder={`Filter ${keyLabel.toLowerCase()}...`}
+                  aria-label={`Filter ${keyLabel.toLowerCase()}`}
                   className={[
                     "w-full rounded-[4px] border py-1 pl-8 pr-2 text-[12px] focus:outline-none",
                     isDark
-                      ? "border-graphite-border bg-obsidian text-cream-surface placeholder:text-fog-text focus:border-copper"
+                      ? "border-graphite-border bg-obsidian text-cream-surface placeholder:text-ash-text focus:border-copper"
                       : "border-warm-border bg-paper-bright text-ink-black placeholder:text-ash-text focus:border-ink-black",
                   ].join(" ")}
                 />
@@ -179,7 +182,7 @@ export function KeyValueTable({
                 "border-b text-[10px] font-medium uppercase tracking-[0.06em]",
                 isDark
                   ? "border-graphite-border bg-obsidian text-ash-text"
-                  : "border-mist-divider bg-cream-surface/75 text-fog-text",
+                  : "border-mist-divider bg-cream-surface/75 text-slate-text",
               ].join(" ")}
             >
               <th className="w-[34%] px-3.5 py-2 font-medium">{keyLabel}</th>
@@ -194,7 +197,7 @@ export function KeyValueTable({
                   colSpan={3}
                   className={[
                     "px-3.5 py-5 text-center text-[13px]",
-                    isDark ? "text-ash-text" : "text-fog-text",
+                    isDark ? "text-ash-text" : "text-slate-text",
                   ].join(" ")}
                 >
                   No matching entries for "{filter}".
@@ -233,9 +236,7 @@ export function KeyValueTable({
                     >
                       {value || (
                         <span
-                          className={["italic", isDark ? "text-fog-text" : "text-ash-text"].join(
-                            " ",
-                          )}
+                          className={["italic", "text-ash-text"].join(" ")}
                         >
                           (empty)
                         </span>
@@ -249,7 +250,7 @@ export function KeyValueTable({
                           "inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100",
                           isDark
                             ? "text-ash-text hover:bg-charcoal-surface hover:text-paper-bright"
-                            : "text-fog-text hover:bg-cream-surface hover:text-ink-black",
+                            : "text-slate-text hover:bg-cream-surface hover:text-ink-black",
                         ].join(" ")}
                         title={`Copy ${key}`}
                         aria-label={`Copy ${key}`}

@@ -71,7 +71,7 @@ async def get_request(request_id: str) -> dict | None:
     return json.loads(raw) if raw else None
 
 
-async def get_hook_requests(hook_id: str) -> list[dict] | None:
+async def get_hook_requests(hook_id: str, method: str | None = None) -> list[dict] | None:
     client = get_client()
     if not await client.exists(f"hook:{hook_id}"):
         return None
@@ -79,7 +79,17 @@ async def get_hook_requests(hook_id: str) -> list[dict] | None:
     if not ids:
         return []
     values = await client.mget([f"request:{rid}" for rid in ids])
-    return [json.loads(v) for v in values if v]
+    records = [json.loads(v) for v in values if v]
+
+    wanted_method = method.upper() if method else None
+    if wanted_method is not None:
+        records = [
+            record
+            for record in records
+            if str(record.get("method", "")).upper() == wanted_method
+        ]
+
+    return records
 
 
 async def clear() -> None:

@@ -52,10 +52,10 @@ export function Sidebar({
           </div>
           <div className="flex items-baseline gap-1.5">
             <span className="text-[16px] font-bold leading-none tracking-[-0.03em] text-paper-bright">
-              hookbin
+              HookɘЯ
             </span>
             <span className="rounded-[4px] border border-olive-border bg-olive-deep px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase leading-none tracking-[0.06em] text-copper-soft">
-              insp
+              inspect & replay
             </span>
           </div>
         </div>
@@ -102,6 +102,7 @@ export function Sidebar({
             </span>
             <input
               id="load-hook-id"
+              name="load-hook-id"
               type="text"
               value={manualId}
               onChange={(e) => {
@@ -113,7 +114,7 @@ export function Sidebar({
             />
             <button
               type="submit"
-              className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-obsidian text-cream-surface transition-colors hover:bg-ember-orange hover:text-paper-bright"
+              className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-obsidian text-cream-surface transition-colors hover:bg-ember-solid hover:text-paper-bright"
               title="Load hook ID"
               aria-label="Load hook ID"
             >
@@ -126,7 +127,7 @@ export function Sidebar({
 
       {/* Saved hooks header */}
       <div className="flex items-center justify-between px-4 pt-4 pb-2">
-        <h2 className="text-[10px] font-medium uppercase tracking-[0.06em] text-cream-surface/65">
+        <h2 className="text-[10px] font-medium uppercase tracking-[0.06em] text-cream-surface/85">
           Saved hooks
         </h2>
         <span className="rounded-[4px] border border-olive-border bg-olive-deep px-1.5 py-0.5 font-mono text-[10px] leading-none text-cream-surface/85 tabular-nums">
@@ -197,7 +198,7 @@ export function Sidebar({
                     <div
                       className={[
                         "mt-1 text-[11px]",
-                        isSelected ? "text-ash-text" : "text-cream-surface/55",
+                        isSelected ? "text-ash-text" : "text-cream-surface/85",
                       ].join(" ")}
                     >
                       Saved {savedAgo || "locally"}
@@ -207,7 +208,7 @@ export function Sidebar({
                   <button
                     type="button"
                     onClick={() => onRemoveHook(hook.id)}
-                    className="mr-1.5 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-cream-surface/45 opacity-0 transition-opacity hover:bg-olive-surface hover:text-[#ff9f7d] focus-visible:opacity-100 group-hover:opacity-100 max-lg:opacity-100"
+                    className="absolute right-1.5 top-1/3 inline-flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-obsidian text-cream-surface/85 opacity-0 transition-opacity hover:text-[#ff9f7d] focus-visible:opacity-100 group-hover:opacity-100 max-lg:opacity-100"
                     title="Remove from sidebar (server data is kept)"
                     aria-label={`Remove ${hook.id} from sidebar`}
                   >
@@ -221,17 +222,17 @@ export function Sidebar({
       </nav>
 
       {/* Bottom retention footer */}
-      <div className="border-t border-olive-border/80 bg-olive-deep/70 px-4 py-3 text-[11px] leading-[1.45] text-cream-surface/70">
-        <div className="flex items-center justify-between gap-2">
+      {/* <div className="border-t border-olive-border/80 bg-olive-deep/70 px-4 py-3 text-[11px] leading-[1.45] text-cream-surface/90">
+        <div className="flex items-center justify-center gap-2">
           <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-copper-soft">
             Retention
           </span>
-          <span className="font-mono text-[10px] text-cream-surface/65">100 req · 1 MiB</span>
+          <span className="font-mono text-[10px] text-cream-surface/85">100 req · 1 MiB · 24H TTL</span>
         </div>
         <p className="mt-1 text-[11px] text-cream-surface/60">
           Removing a hook here only removes the local sidebar reference.
         </p>
-      </div>
+      </div> */}
     </div>
   );
 

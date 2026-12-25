@@ -37,8 +37,8 @@ async def receive_hook(hook_id: str, request: Request) -> Response:
 
 
 @router.get("/api/hooks/{hook_id}/requests")
-async def list_requests(hook_id: str) -> list[dict]:
-    requests = await storage.get_hook_requests(hook_id)
+async def list_requests(hook_id: str, method: str | None = None) -> list[dict]:
+    requests = await storage.get_hook_requests(hook_id, method=method)
     if requests is None:
         raise HTTPException(status_code=404, detail="Hook not found")
     return requests

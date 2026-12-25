@@ -1,7 +1,8 @@
 import { AlertCircle, RefreshCw, Search } from "lucide-react";
 import { useMemo, useState } from "react";
+import { requestMatchesFilters, requestMatchesSearch } from "../lib/filters";
 import { formatBytes, formatContentTypeShort, formatShortTime } from "../lib/format";
-import type { CapturedRequest } from "../types/webhook";
+import type { CapturedRequest, RequestFilters } from "../types/webhook";
 import { MethodBadge } from "./MethodBadge";
 
 interface RequestListProps {
@@ -28,34 +29,27 @@ export function RequestList({
   onCreateHook,
 }: RequestListProps) {
   const [query, setQuery] = useState("");
-  const [methodFilter, setMethodFilter] = useState<string>("ALL");
+  const [filterMethod, setFilterMethod] = useState("ALL");
 
   const availableMethods = useMemo(() => {
     const set = new Set<string>();
     for (const item of requests) set.add(item.method.toUpperCase());
+    if (filterMethod !== "ALL") set.add(filterMethod);
     return ["ALL", ...Array.from(set).sort()];
-  }, [requests]);
+  }, [requests, filterMethod]);
 
   const filtered = useMemo(() => {
-    const term = query.trim().toLowerCase();
-    return requests.filter((item) => {
-      if (methodFilter !== "ALL" && item.method.toUpperCase() !== methodFilter) {
-        return false;
-      }
-      if (!term) return true;
-      return (
-        item.method.toLowerCase().includes(term) ||
-        item.path.toLowerCase().includes(term) ||
-        item.query.toLowerCase().includes(term) ||
-        item.id.toLowerCase().includes(term) ||
-        (item.content_type ?? "").toLowerCase().includes(term)
-      );
-    });
-  }, [requests, query, methodFilter]);
+    const filters: RequestFilters = {
+      method: filterMethod,
+    };
+    return requests.filter(
+      (item) => requestMatchesFilters(item, filters) && requestMatchesSearch(item, query),
+    );
+  }, [requests, query, filterMethod]);
 
   return (
     <section
-      className="flex min-h-[300px] flex-col overflow-hidden bg-paper-white lg:min-h-0"
+      className="flex min-h-0 flex-col overflow-hidden bg-paper-white"
       aria-label="Request history"
     >
       {/* Log toolbar */}
@@ -86,41 +80,44 @@ export function RequestList({
           </button>
         </div>
 
-        <div className="flex gap-1.5">
-          <div className="relative min-w-0 flex-1">
+        <div className="flex flex-wrap gap-1.5 items-end">
+          <div className="relative min-w-[200px] flex-1">
             <Search
-              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fog-text"
+              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-text"
               strokeWidth={1.5}
             />
             <input
+              id="request-history-search"
+              name="request-history-search"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter path, query, ID..."
+              placeholder="Filter path, query, body, ID..."
               aria-label="Filter requests"
               className="w-full rounded-[4px] border border-warm-border bg-paper-bright py-1.5 pl-8 pr-2 text-[12px] text-ink-black placeholder:text-ash-text focus:border-ink-black focus:outline-none"
             />
           </div>
 
-          {availableMethods.length > 2 && (
-            <select
-              value={methodFilter}
-              onChange={(e) => setMethodFilter(e.target.value)}
-              aria-label="Filter by HTTP method"
-              className="rounded-[4px] border border-warm-border bg-paper-bright px-2 py-1.5 font-mono text-[11px] font-medium text-ink-black focus:border-ink-black focus:outline-none"
-            >
-              {availableMethods.map((method) => (
-                <option key={method} value={method}>
-                  {method}
-                </option>
-              ))}
-            </select>
-          )}
+          <select
+            id="request-history-method"
+            name="request-history-method"
+            value={filterMethod}
+            onChange={(e) => setFilterMethod(e.target.value)}
+            aria-label="Filter by HTTP method"
+            disabled={availableMethods.length <= 2}
+            className="shrink-0 rounded-[4px] border border-warm-border bg-paper-bright px-2 py-1.5 font-mono text-[11px] font-medium text-ink-black focus:border-ink-black focus:outline-none"
+          >
+            {availableMethods.map((method) => (
+              <option key={method} value={method}>
+                {method}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 
       {/* Log body */}
-      <div className="scroll-warm flex-1 overflow-y-auto">
+      <div className="scroll-warm min-h-0 flex-1 overflow-y-auto">
         {loading && requests.length === 0 ? (
           <div
             className="divide-y divide-mist-divider"
@@ -139,7 +136,7 @@ export function RequestList({
           </div>
         ) : error ? (
           <div className="surface-grid-ivory flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-ember-orange/50 bg-ember-orange/15 text-ember-orange">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-ember-orange/50 bg-ember-orange/15 text-ember-solid">
               <AlertCircle className="h-4 w-4" strokeWidth={1.75} />
             </div>
             <div className="space-y-1">
@@ -152,7 +149,7 @@ export function RequestList({
               <button
                 type="button"
                 onClick={onCreateHook}
-                className="cursor-pointer rounded-full bg-ember-orange px-4 py-2 text-[13px] font-semibold text-paper-bright transition-colors hover:bg-ember-hover"
+                className="cursor-pointer rounded-full bg-ember-solid px-4 py-2 text-[13px] font-semibold text-paper-bright transition-colors hover:bg-ember-solid-hover"
               >
                 Create new hook
               </button>
@@ -187,7 +184,7 @@ export function RequestList({
             </p>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="p-6 text-center text-[13px] text-fog-text">
+          <div className="p-6 text-center text-[13px] text-slate-text">
             No captured requests match your filter.
           </div>
         ) : (
@@ -228,7 +225,7 @@ export function RequestList({
                       <span
                         className={[
                           "font-mono text-[11px] tabular-nums",
-                          isSelected ? "text-copper-soft" : "text-fog-text",
+                          isSelected ? "text-copper-soft" : "text-slate-text",
                         ].join(" ")}
                         title={item.timestamp}
                       >
@@ -249,7 +246,7 @@ export function RequestList({
                         <span
                           className={[
                             "truncate font-mono text-[11px]",
-                            isSelected ? "text-cream-surface/65" : "text-fog-text",
+                            isSelected ? "text-cream-surface/85" : "text-slate-text",
                           ].join(" ")}
                         >
                           ?{item.query}
@@ -260,7 +257,7 @@ export function RequestList({
                     <div
                       className={[
                         "mt-1 flex items-center justify-between gap-2 text-[11px]",
-                        isSelected ? "text-cream-surface/75" : "text-fog-text",
+                        isSelected ? "text-cream-surface/85" : "text-slate-text",
                       ].join(" ")}
                     >
                       <span className="truncate font-mono">{shortType}</span>

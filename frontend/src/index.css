@@ -36,6 +36,9 @@
   --color-copper-soft: #d7ab8f;
   --color-ember-orange: #e05e30;
   --color-ember-hover: #c94f25;
+  /* Deeper terracotta for ivory text on solid buttons (WCAG AA while keeping the orange accent) */
+  --color-ember-solid: #b5451c;
+  --color-ember-solid-hover: #9e3a17;
 
   /* Obsidian / Carbon Code Editor Surfaces */
   --color-ink-black: #141413;
@@ -95,7 +98,7 @@
   --syntax-boolean: #7bd88f;
   --syntax-constant: #f8e67a;
   --syntax-string-interp: #e3d0df;
-  --syntax-comment: #7c796e;
+  --syntax-comment: #8f8b7f;
 }
 
 @layer base {

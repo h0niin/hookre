@@ -16,7 +16,7 @@ export function MethodBadge({ method, compact = false, tone = "light" }: MethodB
     // Used when a request row is selected on a dark olive-charcoal surface
     switch (upper) {
       case "POST":
-        classes = "border-ember-orange bg-ember-orange text-paper-bright";
+        classes = "border-ember-solid bg-ember-solid text-paper-bright";
         break;
       case "GET":
         classes = "border-copper-soft/50 bg-charcoal-surface text-cream-surface";
@@ -70,11 +70,11 @@ export function MethodBadge({ method, compact = false, tone = "light" }: MethodB
         classes = "border-plum-button/35 bg-plum-button/10 text-plum-button";
         break;
       case "DELETE":
-        classes = "border-ember-orange bg-ember-orange text-paper-bright";
+        classes = "border-ember-solid bg-ember-solid text-paper-bright";
         break;
       case "HEAD":
       case "OPTIONS":
-        classes = "border-mist-divider bg-cream-surface text-fog-text";
+        classes = "border-mist-divider bg-cream-surface text-slate-text";
         break;
     }
   }

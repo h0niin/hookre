@@ -80,7 +80,7 @@ export function CodeViewer({
           {lines.map((line, index) => (
             <div key={index} className="flex">
               <span
-                className="mr-4 inline-block w-8 shrink-0 select-none border-r border-graphite-border/80 pr-3 text-right font-mono text-[12px] leading-[1.5] text-fog-text tabular-nums"
+                className="mr-4 inline-block w-8 shrink-0 select-none border-r border-graphite-border/80 pr-3 text-right font-mono text-[12px] leading-[1.5] text-ash-text tabular-nums"
                 aria-hidden="true"
               >
                 {index + 1}

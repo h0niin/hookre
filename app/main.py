@@ -1,8 +1,8 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -10,7 +10,7 @@ from app import storage
 from app.routes import router
 
 BASE_DIR = Path(__file__).resolve().parent
-templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+FRONTEND_DIST = BASE_DIR.parent / "frontend" / "dist"
 
 
 @asynccontextmanager
@@ -22,15 +22,32 @@ async def lifespan(app: FastAPI):
 def create_app() -> FastAPI:
     app = FastAPI(title="Webhook Inspector", lifespan=lifespan)
     app.include_router(router)
-    app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
-
-    @app.get("/")
-    async def index(request: Request) -> HTMLResponse:
-        return templates.TemplateResponse(request, "index.html")
 
     @app.get("/health")
     async def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    if FRONTEND_DIST.is_dir():
+        assets = FRONTEND_DIST / "assets"
+        if assets.is_dir():
+            app.mount("/assets", StaticFiles(directory=assets), name="assets")
+
+        @app.get("/{full_path:path}")
+        async def frontend(full_path: str) -> FileResponse:
+            if full_path.split("/", 1)[0] in {"api", "hook", "static"}:
+                raise HTTPException(status_code=404)
+            dist_root = FRONTEND_DIST.resolve()
+            candidate = (FRONTEND_DIST / full_path).resolve()
+            if full_path and candidate.is_relative_to(dist_root) and candidate.is_file():
+                return FileResponse(candidate)
+            return FileResponse(FRONTEND_DIST / "index.html")
+    else:
+        templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+        app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+
+        @app.get("/")
+        async def index(request: Request) -> HTMLResponse:
+            return templates.TemplateResponse(request, "index.html")
 
     return app
 

@@ -45,13 +45,13 @@ export function Sidebar({
   const sidebarContent = (
     <div className="surface-olive flex h-full flex-col text-cream-surface">
       {/* Brand identity — bold geometric grotesque on deep olive-charcoal */}
-      <div className="flex h-[54px] shrink-0 items-center justify-between border-b border-olive-border/80 px-4">
+      <div className="flex h-13.5 shrink-0 items-center justify-between border-b border-olive-border/80 px-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] border border-copper/70 bg-obsidian text-copper-soft">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-copper/70 bg-obsidian text-copper-soft">
             <Webhook className="h-3.5 w-3.5" strokeWidth={2} />
           </div>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-[16px] font-bold leading-none tracking-[-0.03em] text-paper-bright">
+            <span className="text-body-lg font-bold leading-none tracking-[-0.03em] text-paper-bright">
               HookɘЯ
             </span>
             <span className="rounded-[4px] border border-olive-border bg-olive-deep px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase leading-none tracking-[0.06em] text-copper-soft">
@@ -79,7 +79,7 @@ export function Sidebar({
             onCloseMobile();
           }}
           disabled={creatingHook}
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-paper-bright px-4 py-2.5 text-[14px] font-semibold leading-none text-ink-black transition-colors hover:bg-cream-surface disabled:cursor-not-allowed disabled:opacity-65"
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-paper-bright px-4 py-2.5 text-body font-semibold leading-none text-ink-black transition-colors hover:bg-cream-surface disabled:cursor-not-allowed disabled:opacity-65"
         >
           {creatingHook ? (
             <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
@@ -92,11 +92,11 @@ export function Sidebar({
         <form onSubmit={handleLoadSubmit} className="space-y-1.5">
           <label
             htmlFor="load-hook-id"
-            className="block text-[10px] font-medium uppercase tracking-[0.06em] text-cream-surface/70"
+            className="block text-caption font-medium uppercase tracking-[0.06em] text-cream-surface/70"
           >
             Open existing hook
           </label>
-          <div className="flex items-center gap-1.5 rounded-[8px] border border-olive-border bg-olive-input/65 px-2.5 py-1.5 transition-colors focus-within:border-copper">
+          <div className="flex items-center gap-1.5 rounded-lg border border-olive-border bg-olive-input/65 px-2.5 py-1.5 transition-colors focus-within:border-copper">
             <span className="shrink-0 font-mono text-[12px] text-copper-soft select-none">
               &gt;
             </span>
@@ -127,10 +127,10 @@ export function Sidebar({
 
       {/* Saved hooks header */}
       <div className="flex items-center justify-between px-4 pt-4 pb-2">
-        <h2 className="text-[10px] font-medium uppercase tracking-[0.06em] text-cream-surface/85">
+        <h2 className="text-caption font-medium uppercase tracking-[0.06em] text-cream-surface/85">
           Saved hooks
         </h2>
-        <span className="rounded-[4px] border border-olive-border bg-olive-deep px-1.5 py-0.5 font-mono text-[10px] leading-none text-cream-surface/85 tabular-nums">
+        <span className="rounded-[4px] border border-olive-border bg-olive-deep px-1.5 py-0.5 font-mono text-caption leading-none text-cream-surface/85 tabular-nums">
           {savedHooks.length}
         </span>
       </div>
@@ -151,7 +151,7 @@ export function Sidebar({
                 <li
                   key={hook.id}
                   className={[
-                    "group relative flex items-center rounded-[8px] border transition-colors",
+                    "group relative flex items-center rounded-lg border transition-colors",
                     isSelected
                       ? "border-copper/80 bg-obsidian text-paper-bright"
                       : "border-transparent bg-transparent text-cream-surface/85 hover:border-olive-border hover:bg-olive-elevated/80",
@@ -159,7 +159,7 @@ export function Sidebar({
                 >
                   {isSelected && (
                     <span
-                      className="absolute bottom-1.5 left-0 top-1.5 w-[3px] rounded-r bg-copper"
+                      className="absolute bottom-1.5 left-0 top-1.5 w-0.75 rounded-r bg-copper"
                       aria-hidden="true"
                     />
                   )}
@@ -185,7 +185,7 @@ export function Sidebar({
                       {typeof count === "number" && (
                         <span
                           className={[
-                            "shrink-0 rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none tabular-nums",
+                            "shrink-0 rounded-full px-1.5 py-0.5 font-mono text-caption leading-none tabular-nums",
                             isSelected
                               ? "bg-copper/25 text-copper-soft"
                               : "bg-olive-deep text-cream-surface/75",
@@ -238,7 +238,7 @@ export function Sidebar({
 
   return (
     <>
-      <aside className="hidden w-[272px] shrink-0 border-r border-olive-deep lg:block">
+      <aside className="hidden w-68 shrink-0 border-r border-olive-deep lg:block">
         {sidebarContent}
       </aside>
 
@@ -255,7 +255,7 @@ export function Sidebar({
             onClick={onCloseMobile}
             aria-label="Close sidebar overlay"
           />
-          <aside className="relative z-10 h-full w-[280px] max-w-[85vw] border-r border-olive-deep">
+          <aside className="relative z-10 h-full w-70 max-w-[85vw] border-r border-olive-deep">
             {sidebarContent}
           </aside>
         </div>

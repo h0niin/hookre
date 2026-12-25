@@ -41,7 +41,7 @@ export function Header({ connectionState, activeHookId, onOpenSidebar }: HeaderP
   const meta = CONNECTION_META[connectionState];
 
   return (
-    <header className="flex h-[54px] shrink-0 items-center justify-between gap-4 border-b border-mist-divider bg-cream-surface px-4 lg:px-6">
+    <header className="flex h-13.5 shrink-0 items-center justify-between gap-4 border-b border-mist-divider bg-cream-surface px-4 lg:px-6">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
@@ -53,7 +53,7 @@ export function Header({ connectionState, activeHookId, onOpenSidebar }: HeaderP
         </button>
 
         <div className="flex min-w-0 items-center gap-2 text-[13px]">
-          <span className="text-[10px] font-medium uppercase tracking-[0.06em] text-fog-text">
+          <span className="text-caption font-medium uppercase tracking-[0.06em] text-fog-text">
             Workspace
           </span>
           <span className="text-warm-border" aria-hidden="true">

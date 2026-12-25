@@ -31,13 +31,13 @@ export function EndpointCard({ hookId }: EndpointCardProps) {
 
   return (
     <section
-      className="surface-olive overflow-hidden rounded-[12px] border border-olive-border text-cream-surface"
+      className="surface-olive overflow-hidden rounded-xl border border-olive-border text-cream-surface"
       aria-label="Hook endpoint"
     >
       <div className="space-y-2.5 p-3.5 sm:px-4 sm:py-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <span className="rounded-[4px] border border-copper/55 bg-obsidian px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.06em] text-copper-soft">
+            <span className="rounded-[4px] border border-copper/55 bg-obsidian px-2 py-0.5 font-mono text-caption font-medium uppercase leading-none tracking-[0.06em] text-copper-soft">
               Endpoint
             </span>
             <button
@@ -76,7 +76,7 @@ export function EndpointCard({ hookId }: EndpointCardProps) {
 
         {/* Prominent obsidian command bar + terracotta pill copy CTA */}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5 rounded-[8px] border border-olive-border bg-obsidian px-3.5 py-2.5">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg border border-olive-border bg-obsidian px-3.5 py-2.5">
             <span className="shrink-0 font-mono text-[13px] text-copper select-none">&gt;</span>
             <code className="min-w-0 flex-1 truncate font-mono text-[13px] text-paper-bright select-all">
               {endpointUrl}

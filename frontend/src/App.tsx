@@ -47,7 +47,7 @@ export function App() {
               <EndpointCard hookId={workspace.activeHookId} />
 
               {/* Unified copper-bezeled split IDE workbench */}
-              <div className="bezel-copper grid min-h-[520px] flex-1 grid-cols-1 grid-rows-[minmax(0,300px)_minmax(0,1fr)] overflow-hidden rounded-[14px] bg-obsidian lg:min-h-0 lg:grid-cols-[minmax(272px,324px)_minmax(0,1fr)] lg:grid-rows-1">
+              <div className="bezel-copper grid min-h-130 flex-1 grid-cols-1 grid-rows-[minmax(0,300px)_minmax(0,1fr)] overflow-hidden rounded-[14px] bg-obsidian lg:min-h-0 lg:grid-cols-[minmax(272px,324px)_minmax(0,1fr)] lg:grid-rows-1">
                 <RequestList
                   key={workspace.activeHookId}
                   requests={workspace.requests}
@@ -78,7 +78,7 @@ export function App() {
       {workspace.notice && (
         <div
           className={[
-            "fixed bottom-4 right-4 z-50 flex max-w-[min(420px,calc(100vw-2rem))] items-center gap-3 rounded-[8px] border px-3.5 py-2 text-[12px] font-medium shadow-lg",
+            "fixed bottom-4 right-4 z-50 flex max-w-[min(420px,calc(100vw-2rem))] items-center gap-3 rounded-lg border px-3.5 py-2 text-[12px] font-medium shadow-lg",
             workspace.notice.tone === "error"
               ? "border-ember-orange/45 bg-[#fff1ea] text-[#8f2e0d]"
               : workspace.notice.tone === "success"

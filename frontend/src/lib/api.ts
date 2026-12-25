@@ -1,3 +1,15 @@
+const API_BASE_URL = (
+  import.meta.env.VITE_BACKEND_URL || ""
+).replace(/\/+$/, "");
+
+function backendUrl(path: string): string {
+  if (!API_BASE_URL) {
+    throw new Error("VITE_BACKEND_URL is not configured");
+  }
+
+  return `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 import type { CapturedRequest, HookRecord, ReplayPayload, ReplayResult } from "../types/webhook";
 
 export class ApiError extends Error {
@@ -13,7 +25,7 @@ export class ApiError extends Error {
 }
 
 async function requestJson<T>(url: string, options: RequestInit = {}): Promise<T> {
-  const response = await fetch(url, options);
+  const response = await fetch(backendUrl(url), options);
   let data: unknown = null;
   const contentType = response.headers.get("content-type") ?? "";
   if (contentType.includes("application/json")) {
@@ -34,9 +46,9 @@ async function requestJson<T>(url: string, options: RequestInit = {}): Promise<T
   if (!response.ok) {
     const detail =
       typeof data === "object" &&
-      data !== null &&
-      "detail" in data &&
-      typeof (data as { detail: unknown }).detail === "string"
+        data !== null &&
+        "detail" in data &&
+        typeof (data as { detail: unknown }).detail === "string"
         ? (data as { detail: string }).detail
         : `HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ""}`;
     throw new ApiError(response.status, detail);
@@ -75,9 +87,11 @@ export function replayCapturedRequest(
 }
 
 export function getHookEventsUrl(hookId: string): string {
-  return `/api/hooks/${encodeURIComponent(hookId)}/events`;
+  return backendUrl(
+    `/api/hooks/${encodeURIComponent(hookId)}/events`
+  );
 }
 
 export function getHookEndpointUrl(hookId: string): string {
-  return `${window.location.origin}/hook/${hookId}`;
+  return backendUrl(`/hook/${encodeURIComponent(hookId)}`);
 }

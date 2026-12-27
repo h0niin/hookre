@@ -2,8 +2,8 @@ import { Check, ChevronDown, ChevronRight, Copy, Terminal } from "lucide-react";
 import { useState } from "react";
 import { getHookEndpointUrl } from "../lib/api";
 import { buildSendExampleCurl, copyToClipboard } from "../lib/format";
-import { CodeViewer } from "./CodeViewer";
-import { ShinyButton } from "./ui/shiny-button";
+import { QuickSendTerminal } from "./QuickSendTerminal";
+import FoldSend from "./ui/FoldSend";
 
 interface EndpointCardProps {
   hookId: string;
@@ -11,16 +11,15 @@ interface EndpointCardProps {
 
 export function EndpointCard({ hookId }: EndpointCardProps) {
   const endpointUrl = getHookEndpointUrl(hookId);
-  const [copiedUrl, setCopiedUrl] = useState(false);
   const [copiedId, setCopiedId] = useState(false);
   const [showExamples, setShowExamples] = useState(false);
   const [exampleKind, setExampleKind] = useState<"json" | "get">("json");
 
   const handleCopyUrl = async () => {
     const ok = await copyToClipboard(endpointUrl);
-    if (!ok) return;
-    setCopiedUrl(true);
-    window.setTimeout(() => setCopiedUrl(false), 1800);
+    if (!ok) {
+      throw new Error("Clipboard write failed");
+    }
   };
 
   const handleCopyId = async () => {
@@ -84,22 +83,23 @@ export function EndpointCard({ hookId }: EndpointCardProps) {
             </code>
           </div>
 
-          <ShinyButton
-            label={copiedUrl ? "Copied URL" : "Copy endpoint"}
-            onClick={() => void handleCopyUrl()}
+          <FoldSend
+            onSend={handleCopyUrl}
+            label="Copy endpoint"
+            pendingLabel="Copying"
+            successLabel="Copied URL"
+            retryLabel="Retry"
+            background="#b5451c"
+            color="#fdfbf4"
+            successColor="#7bd88f"
+            errorColor="#f29b91"
+            width={162}
+            height={42}
+            radius={999}
+            foldDuration={280}
+            flightDuration={380}
+            resetDelay={1500}
             className="shrink-0"
-            size="sm"
-            fillColor={copiedUrl ? "#2a4f12" : "#b5451c"}
-            labelColor={copiedUrl ? "#c6f6cf" : "#fdfbf4"}
-            accentColor={copiedUrl ? "#7bd88f" : "#d7ab8f"}
-            accentSoftColor={copiedUrl ? "#c6f6cf" : "#fdfbf4"}
-            icon={
-              copiedUrl ? (
-                <Check className="h-4 w-4" strokeWidth={2.25} />
-              ) : (
-                <Copy className="h-3.5 w-3.5" strokeWidth={2} />
-              )
-            }
           />
         </div>
 
@@ -137,11 +137,9 @@ export function EndpointCard({ hookId }: EndpointCardProps) {
               </div>
             </div>
 
-            <CodeViewer
+            <QuickSendTerminal
               label={exampleKind === "json" ? "curl — POST JSON" : "curl — GET query"}
               content={buildSendExampleCurl(endpointUrl, exampleKind)}
-              language="shell"
-              maxHeightClass="max-h-[180px]"
             />
           </div>
         )}

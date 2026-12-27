@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, Loader2, Play, RotateCcw } from "lucide-react";
+import { AlertTriangle, CheckCircle2, RotateCcw } from "lucide-react";
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { ApiError, replayCapturedRequest } from "../lib/api";
 import { decodeBody, encodeTextToBase64, filterReplayHeaders } from "../lib/body";
@@ -7,7 +7,7 @@ import type { CapturedRequest, ReplayPayload, ReplayResult } from "../types/webh
 import { CodeViewer } from "./CodeViewer";
 import { KeyValueTable } from "./KeyValueTable";
 import { MethodBadge, StatusBadge } from "./MethodBadge";
-import { ShinyButton } from "./ui/shiny-button";
+import FoldSend from "./ui/FoldSend";
 
 interface ReplayPanelProps {
   record: CapturedRequest;
@@ -79,15 +79,15 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
     setReplayError(null);
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const executeReplay = async () => {
     setReplayError(null);
     setReplaySuccess(null);
 
     const trimmedUrl = targetUrl.trim();
     if (!trimmedUrl) {
-      setReplayError({ kind: "validation", message: "Enter a target URL to replay this request." });
-      return;
+      const msg = "Enter a target URL to replay this request.";
+      setReplayError({ kind: "validation", message: msg });
+      throw new Error(msg);
     }
 
     try {
@@ -177,9 +177,15 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
           message: err instanceof Error ? err.message : "Unexpected error while replaying request.",
         });
       }
+      throw err;
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    void executeReplay().catch(() => {});
   };
 
   return (
@@ -215,23 +221,24 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
                 className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-paper-bright placeholder:text-ash-text focus:outline-none"
               />
             </div>
-            <ShinyButton
-              type="submit"
-              label={submitting ? "Replaying..." : "Replay request"}
+            <FoldSend
+              onSend={executeReplay}
               disabled={submitting}
+              label="Replay request"
+              pendingLabel="Replaying"
+              successLabel="Replayed"
+              retryLabel="Try again"
+              background="#b5451c"
+              color="#fdfbf4"
+              successColor="#7bd88f"
+              errorColor="#f29b91"
+              width={168}
+              height={42}
+              radius={999}
+              foldDuration={380}
+              flightDuration={480}
+              resetDelay={1600}
               className="shrink-0"
-              size="sm"
-              fillColor="#b5451c"
-              labelColor="#fdfbf4"
-              accentColor="#d7ab8f"
-              accentSoftColor="#fdfbf4"
-              icon={
-                submitting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
-                ) : (
-                  <Play className="h-3.5 w-3.5" strokeWidth={2.25} />
-                )
-              }
             />
           </div>
         </div>

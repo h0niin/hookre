@@ -2,6 +2,7 @@ import { Loader2, Plus } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { RoutesTerminal } from "./RoutesTerminal";
 import ArrowFillButton from "./ui/arrow-fill-button";
+import GradientText from "./ui/GradientText";
 import { ShinyButton } from "./ui/shiny-button";
 
 interface EmptyWorkspaceProps {
@@ -57,7 +58,15 @@ export function EmptyWorkspace({
           </div>
 
           <h1 className="text-[38px] font-bold leading-[1.06] tracking-[-0.035em] text-ink-black sm:text-[46px]">
-            Capture, inspect, and replay live HTTP traffic.
+            <GradientText
+              colors={["#141413", "#e05e30", "#c38d6d", "#434434"]}
+              animationSpeed={7}
+              variant="flow"
+              glow={0.18}
+              pauseOnHover
+            >
+              Capture, inspect, and replay live HTTP traffic.
+            </GradientText>
           </h1>
 
           <p className="max-w-110 text-body-lg leading-[1.55] text-slate-text">

@@ -1,6 +1,5 @@
-import { Check, Copy, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
-import { copyToClipboard } from "../lib/format";
 
 interface RouteEntry {
   method: string;
@@ -53,7 +52,6 @@ export function RoutesTerminal() {
     prefersReducedMotion() ? ROUTES.length : 0,
   );
   const [runKey, setRunKey] = useState(0);
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) {
@@ -76,21 +74,11 @@ export function RoutesTerminal() {
   const isDone = visibleCount >= ROUTES.length;
 
   const handleReplay = () => {
-    setCopiedIndex(null);
     setRunKey((prev) => prev + 1);
   };
 
   const handleFinishNow = () => {
     if (!isDone) setVisibleCount(ROUTES.length);
-  };
-
-  const handleCopy = async (entry: RouteEntry, index: number) => {
-    const ok = await copyToClipboard(`${entry.method} ${entry.path}`);
-    if (!ok) return;
-    setCopiedIndex(index);
-    window.setTimeout(() => {
-      setCopiedIndex((curr) => (curr === index ? null : curr));
-    }, 1400);
   };
 
   return (
@@ -113,7 +101,7 @@ export function RoutesTerminal() {
 
         <div className="flex items-center gap-2">
           <span className="font-mono text-caption uppercase tracking-wider text-ash-text">
-            FastAPI backend
+            {/* FastAPI backend */}
           </span>
           <button
             type="button"
@@ -184,22 +172,6 @@ export function RoutesTerminal() {
               >
                 {line.status}
               </span>
-              <button
-                type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  void handleCopy(line, index);
-                }}
-                className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-ash-text opacity-0 transition-opacity hover:bg-obsidian hover:text-paper-bright focus-visible:opacity-100 group-hover:opacity-100"
-                title={`Copy ${line.method} ${line.path}`}
-                aria-label={`Copy ${line.method} ${line.path}`}
-              >
-                {copiedIndex === index ? (
-                  <Check className="h-3 w-3 text-mint-green" strokeWidth={2.25} />
-                ) : (
-                  <Copy className="h-3 w-3" strokeWidth={1.5} />
-                )}
-              </button>
             </div>
           );
         })}
@@ -218,7 +190,7 @@ export function RoutesTerminal() {
           )}
         </div>
         <span className="hidden text-[10px] uppercase tracking-[0.06em] text-fog-text sm:inline">
-          Redis · SSE · HTTPX
+          {/* Redis · SSE · HTTPX */}
         </span>
       </div>
     </div>

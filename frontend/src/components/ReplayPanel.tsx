@@ -197,12 +197,12 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
         <div className="space-y-1.5">
           <label
             htmlFor="replay-target-url"
-            className="block font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-copper-soft"
+            className="block font-mono text-caption font-medium uppercase tracking-[0.06em] text-copper-soft"
           >
             Target URL
           </label>
           <div className="flex flex-col gap-2 sm:flex-row">
-            <div className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] border border-graphite-border bg-ink-black px-3 py-2 transition-colors focus-within:border-copper">
+            <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-graphite-border bg-ink-black px-3 py-2 transition-colors focus-within:border-copper">
               <span className="shrink-0 font-mono text-[12px] text-copper select-none">&gt;</span>
               <input
                 id="replay-target-url"
@@ -329,7 +329,7 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#ff9f7d]" strokeWidth={1.75} />
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[14px] font-bold text-paper-bright">
+                <span className="text-body font-bold text-paper-bright">
                   {replayError.kind === "validation" && "Invalid replay input"}
                   {replayError.kind === "bad_request" && "Backend rejected replay request"}
                   {replayError.kind === "not_found" && "Captured request not found"}
@@ -337,12 +337,12 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
                   {replayError.kind === "unknown" && "Replay failed"}
                 </span>
                 {replayError.status && (
-                  <span className="rounded-full border border-ember-orange/60 bg-ink-black px-2 py-0.5 font-mono text-[10px] font-medium text-[#ffb094]">
+                  <span className="rounded-full border border-ember-orange/60 bg-ink-black px-2 py-0.5 font-mono text-caption font-medium text-[#ffb094]">
                     API {replayError.status}
                   </span>
                 )}
               </div>
-              <p className="font-mono text-[12px] text-[#ffd4c4] break-words">
+              <p className="font-mono text-[12px] text-[#ffd4c4] wrap-break-word">
                 {replayError.message}
               </p>
             </div>
@@ -360,7 +360,7 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
               ) : (
                 <AlertTriangle className="h-4 w-4 text-[#ff9f7d]" strokeWidth={1.75} />
               )}
-              <span className="text-[14px] font-bold text-paper-bright">Replay Response</span>
+              <span className="text-body font-bold text-paper-bright">Replay Response</span>
               <StatusBadge statusCode={replaySuccess.result.status_code} />
               <span className="font-mono text-[12px] text-copper-soft tabular-nums">
                 {formatBytes(replaySuccess.result.body_size)}

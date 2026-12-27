@@ -1,18 +1,14 @@
-import { ArrowRight, Loader2, Plus } from "lucide-react";
+import { Loader2, Plus } from "lucide-react";
 import { type FormEvent, useState } from "react";
+import { RoutesTerminal } from "./RoutesTerminal";
+import ArrowFillButton from "./ui/arrow-fill-button";
+import { ShinyButton } from "./ui/shiny-button";
 
 interface EmptyWorkspaceProps {
   creatingHook: boolean;
   onCreateHook: () => void;
   onLoadHook: (hookId: string) => void;
 }
-
-const ENDPOINT_LINES: { method: string; path: string; note: string; color: string }[] = [
-  { method: "POST", path: "/api/hooks", note: "# create endpoint", color: "var(--syntax-keyword)" },
-  { method: "ANY", path: "/hook/{hook_id}", note: "# capture request", color: "var(--syntax-constant)" },
-  { method: "GET", path: "/api/hooks/{hook_id}/events", note: "# live SSE stream", color: "var(--syntax-boolean)" },
-  { method: "POST", path: "/api/requests/{id}/replay", note: "# replay via HTTPX", color: "var(--syntax-type)" },
-];
 
 export function EmptyWorkspace({
   creatingHook,
@@ -22,8 +18,7 @@ export function EmptyWorkspace({
   const [hookIdInput, setHookIdInput] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const handleLoad = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const submitHookId = () => {
     const trimmed = hookIdInput.trim();
     if (!trimmed) {
       setError("Paste a hook ID to open it.");
@@ -31,6 +26,11 @@ export function EmptyWorkspace({
     }
     setError(null);
     onLoadHook(trimmed);
+  };
+
+  const handleLoad = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    submitHookId();
   };
 
   return (
@@ -66,19 +66,23 @@ export function EmptyWorkspace({
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <button
-              type="button"
+            <ShinyButton
+              label={creatingHook ? "Creating..." : "Create hook"}
               onClick={onCreateHook}
               disabled={creatingHook}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-ember-solid px-6 py-3 text-[15px] font-semibold leading-none text-paper-bright transition-colors hover:bg-ember-solid-hover disabled:cursor-not-allowed disabled:opacity-65"
-            >
-              {creatingHook ? (
-                <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
-              ) : (
-                <Plus className="h-4 w-4" strokeWidth={2.25} />
-              )}
-              {creatingHook ? "Creating..." : "Create hook"}
-            </button>
+              size="md"
+              fillColor="#141413"
+              labelColor="#fdfbf4"
+              accentColor="#e05e30"
+              accentSoftColor="#d7ab8f"
+              icon={
+                creatingHook ? (
+                  <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
+                ) : (
+                  <Plus className="h-4 w-4" strokeWidth={2.25} />
+                )
+              }
+            />
 
             <form
               onSubmit={handleLoad}
@@ -97,13 +101,32 @@ export function EmptyWorkspace({
                 aria-label="Open existing hook ID"
                 className="min-w-0 flex-1 bg-transparent font-mono text-[12px] text-ink-black placeholder:font-sans placeholder:text-fog-text focus:outline-none"
               />
-              <button
-                type="submit"
-                className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-ink-black px-3 text-[12px] font-medium text-cream-surface transition-colors hover:bg-olive-surface"
-              >
-                Open
-                <ArrowRight className="h-3 w-3" strokeWidth={2} />
-              </button>
+              <ArrowFillButton
+                href="#"
+                btnText="Open"
+                size="compact"
+                className="shrink-0"
+                bgColor="#141413"
+                textColor="#f4edd8"
+                fillBgColor="#fdfbf4"
+                fillTextColor="#141413"
+                hoverFillBgColor="#e05e30"
+                hoverFillTextColor="#141413"
+                arrowColor="#e05e30"
+                hoverArrowColor="#141413"
+                role="button"
+                aria-label="Open existing hook"
+                onClick={(event) => {
+                  event.preventDefault();
+                  submitHookId();
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === " ") {
+                    event.preventDefault();
+                    submitHookId();
+                  }
+                }}
+              />
             </form>
           </div>
           {error && <p className="text-[12px] font-medium text-ember-solid">{error}</p>}
@@ -131,61 +154,8 @@ export function EmptyWorkspace({
           </div>
         </div>
 
-        {/* Right copper-bezeled obsidian IDE preview of the real FastAPI contract */}
-        <div className="bezel-copper overflow-hidden rounded-[14px] bg-obsidian text-cream-surface">
-          {/* File tab strip */}
-          <div className="flex h-10 items-center justify-between border-b border-graphite-border bg-charcoal-surface px-3.5">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="h-2.5 w-2.5 rounded-full bg-hot-pink" />
-                <span className="h-2.5 w-2.5 rounded-full bg-canary-yellow" />
-                <span className="h-2.5 w-2.5 rounded-full bg-mint-green" />
-              </div>
-              <span className="rounded-[4px] border border-graphite-border bg-obsidian px-2 py-0.5 font-mono text-[11px] text-copper-soft">
-                routes.http
-              </span>
-            </div>
-            <span className="font-mono text-caption uppercase tracking-wider text-ash-text">
-              FastAPI backend
-            </span>
-          </div>
-
-          {/* Code body */}
-          <div className="divide-y divide-graphite-border/70 p-4 font-mono text-[13px] leading-[1.55]">
-            {ENDPOINT_LINES.map((line, index) => (
-              <div key={line.path} className="flex items-baseline gap-3 py-2 first:pt-1 last:pb-1">
-                <span className="w-5 shrink-0 select-none text-right text-[11px] text-ash-text tabular-nums">
-                  {index + 1}
-                </span>
-                <span
-                  className="w-12 shrink-0 font-medium"
-                  style={{ color: line.color }}
-                >
-                  {line.method}
-                </span>
-                <span className="min-w-0 flex-1 truncate text-[#e6e1d4]">{line.path}</span>
-                <span className="hidden shrink-0 text-[11px] text-ash-text sm:inline">
-                  {line.note}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Subtle diagonal-hatched lower pane echoing Convex's hero IDE */}
-          {/* <div className="surface-hatch-dark flex items-center justify-between border-t border-graphite-border px-4 py-4">
-            <div className="space-y-1">
-              <div className="font-mono text-[11px] uppercase tracking-[0.05em] text-copper-soft">
-                How it works
-              </div>
-              <div className="text-[12px] text-ash-text">
-                Requests persist to Redis before live SSE events push to open tabs.
-              </div>
-            </div>
-            <span className="ml-4 hidden shrink-0 rounded-full border border-graphite-border bg-ink-black px-2.5 py-1 font-mono text-[10px] text-mint-green sm:inline-flex">
-              no mock data
-            </span>
-          </div> */}
-        </div>
+        {/* Right copper-bezeled obsidian routes terminal */}
+        <RoutesTerminal />
       </div>
     </div >
   );

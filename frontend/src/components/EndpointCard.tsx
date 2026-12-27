@@ -3,6 +3,7 @@ import { useState } from "react";
 import { getHookEndpointUrl } from "../lib/api";
 import { buildSendExampleCurl, copyToClipboard } from "../lib/format";
 import { CodeViewer } from "./CodeViewer";
+import { ShinyButton } from "./ui/shiny-button";
 
 interface EndpointCardProps {
   hookId: string;
@@ -83,28 +84,23 @@ export function EndpointCard({ hookId }: EndpointCardProps) {
             </code>
           </div>
 
-          <button
-            type="button"
+          <ShinyButton
+            label={copiedUrl ? "Copied URL" : "Copy endpoint"}
             onClick={() => void handleCopyUrl()}
-            className={[
-              "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-semibold leading-none transition-colors",
-              copiedUrl
-                ? "bg-moss text-[#c6f6cf]"
-                : "bg-ember-solid text-paper-bright hover:bg-ember-solid-hover",
-            ].join(" ")}
-          >
-            {copiedUrl ? (
-              <>
+            className="shrink-0"
+            size="sm"
+            fillColor={copiedUrl ? "#2a4f12" : "#b5451c"}
+            labelColor={copiedUrl ? "#c6f6cf" : "#fdfbf4"}
+            accentColor={copiedUrl ? "#7bd88f" : "#d7ab8f"}
+            accentSoftColor={copiedUrl ? "#c6f6cf" : "#fdfbf4"}
+            icon={
+              copiedUrl ? (
                 <Check className="h-4 w-4" strokeWidth={2.25} />
-                Copied URL
-              </>
-            ) : (
-              <>
+              ) : (
                 <Copy className="h-3.5 w-3.5" strokeWidth={2} />
-                Copy endpoint
-              </>
-            )}
-          </button>
+              )
+            }
+          />
         </div>
 
         {showExamples && (

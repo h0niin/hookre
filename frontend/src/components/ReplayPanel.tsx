@@ -7,6 +7,7 @@ import type { CapturedRequest, ReplayPayload, ReplayResult } from "../types/webh
 import { CodeViewer } from "./CodeViewer";
 import { KeyValueTable } from "./KeyValueTable";
 import { MethodBadge, StatusBadge } from "./MethodBadge";
+import { ShinyButton } from "./ui/shiny-button";
 
 interface ReplayPanelProps {
   record: CapturedRequest;
@@ -214,23 +215,24 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
                 className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-paper-bright placeholder:text-ash-text focus:outline-none"
               />
             </div>
-            <button
+            <ShinyButton
               type="submit"
+              label={submitting ? "Replaying..." : "Replay request"}
               disabled={submitting}
-              className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-ember-solid px-5 py-2.5 text-[13px] font-semibold leading-none text-paper-bright transition-colors hover:bg-ember-solid-hover disabled:cursor-not-allowed disabled:opacity-65"
-            >
-              {submitting ? (
-                <>
+              className="shrink-0"
+              size="sm"
+              fillColor="#b5451c"
+              labelColor="#fdfbf4"
+              accentColor="#d7ab8f"
+              accentSoftColor="#fdfbf4"
+              icon={
+                submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
-                  Replaying...
-                </>
-              ) : (
-                <>
+                ) : (
                   <Play className="h-3.5 w-3.5" strokeWidth={2.25} />
-                  Replay request
-                </>
-              )}
-            </button>
+                )
+              }
+            />
           </div>
         </div>
 

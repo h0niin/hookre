@@ -4,6 +4,7 @@ import { requestMatchesFilters, requestMatchesSearch } from "../lib/filters";
 import { formatBytes, formatContentTypeShort, formatShortTime } from "../lib/format";
 import type { CapturedRequest, RequestFilters } from "../types/webhook";
 import { MethodBadge } from "./MethodBadge";
+import { ShinyButton } from "./ui/shiny-button";
 
 interface RequestListProps {
   requests: CapturedRequest[];
@@ -146,13 +147,15 @@ export function RequestList({
               <p className="max-w-[230px] text-[12px] leading-[1.45] text-slate-text">{error}</p>
             </div>
             {notFound ? (
-              <button
-                type="button"
+              <ShinyButton
+                label="Create new hook"
                 onClick={onCreateHook}
-                className="cursor-pointer rounded-full bg-ember-solid px-4 py-2 text-[13px] font-semibold text-paper-bright transition-colors hover:bg-ember-solid-hover"
-              >
-                Create new hook
-              </button>
+                size="sm"
+                fillColor="#141413"
+                labelColor="#fdfbf4"
+                accentColor="#e05e30"
+                accentSoftColor="#d7ab8f"
+              />
             ) : (
               <button
                 type="button"

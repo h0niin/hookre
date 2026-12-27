@@ -2,6 +2,7 @@ import { ArrowRight, Loader2, Plus, Trash2, Webhook, X } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { formatRelativeTime } from "../lib/format";
 import type { SavedHook } from "../types/webhook";
+import { ShinyButton } from "./ui/shiny-button";
 
 interface SidebarProps {
   savedHooks: SavedHook[];
@@ -72,22 +73,27 @@ export function Sidebar({
 
       {/* Primary actions — ivory pill button + olive command-bar loader */}
       <div className="space-y-3 border-b border-olive-border/80 p-4">
-        <button
-          type="button"
+        <ShinyButton
+          label={creatingHook ? "Creating hook..." : "Create hook"}
           onClick={() => {
             onCreateHook();
             onCloseMobile();
           }}
           disabled={creatingHook}
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-paper-bright px-4 py-2.5 text-body font-semibold leading-none text-ink-black transition-colors hover:bg-cream-surface disabled:cursor-not-allowed disabled:opacity-65"
-        >
-          {creatingHook ? (
-            <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
-          ) : (
-            <Plus className="h-4 w-4" strokeWidth={2.25} />
-          )}
-          {creatingHook ? "Creating hook..." : "Create hook"}
-        </button>
+          className="w-full"
+          size="sm"
+          fillColor="#141413"
+          labelColor="#fdfbf4"
+          accentColor="#e05e30"
+          accentSoftColor="#d7ab8f"
+          icon={
+            creatingHook ? (
+              <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
+            ) : (
+              <Plus className="h-4 w-4" strokeWidth={2.25} />
+            )
+          }
+        />
 
         <form onSubmit={handleLoadSubmit} className="space-y-1.5">
           <label

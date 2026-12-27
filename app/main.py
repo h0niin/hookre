@@ -2,10 +2,9 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 
 from app import storage
 from app.routes import router
@@ -45,20 +44,13 @@ def create_app() -> FastAPI:
 
         @app.get("/{full_path:path}")
         async def frontend(full_path: str) -> FileResponse:
-            if full_path.split("/", 1)[0] in {"api", "hook", "static"}:
+            if full_path.split("/", 1)[0] in {"api", "hook"}:
                 raise HTTPException(status_code=404)
             dist_root = FRONTEND_DIST.resolve()
             candidate = (FRONTEND_DIST / full_path).resolve()
             if full_path and candidate.is_relative_to(dist_root) and candidate.is_file():
                 return FileResponse(candidate)
             return FileResponse(FRONTEND_DIST / "index.html")
-    else:
-        templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
-        app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
-
-        @app.get("/")
-        async def index(request: Request) -> HTMLResponse:
-            return templates.TemplateResponse(request, "index.html")
 
     return app
 

@@ -41,6 +41,7 @@ VITE_BACKEND_URL=http://192.168.1.10:8008 docker compose up --build
 ```
 
 - To inspect Redis: `docker compose exec redis redis-cli`
+- Local Compose sets `ALLOW_PRIVATE_REPLAY=true` so you can replay to services on your machine via `http://host.docker.internal:<port>/...` (or `http://localhost:<port>/...` for a service inside the app container). Run `ALLOW_PRIVATE_REPLAY=false docker compose up --build` to enforce public-only replay. Never enable private replay on a publicly reachable deployment.
 
 ## Send your first webhook
 
@@ -54,7 +55,7 @@ curl -X POST "http://localhost:8008/hook/<hook-id>?source=stripe" \
   -d '{"event":"invoice.paid","amount":4200}'
 ```
 
-The request appears in the Request Log immediately over SSE. Select it to inspect headers, query parameters, and body, or open the **Replay** tab to forward it to another endpoint (for example `http://127.0.0.1:9009/anything` with a local echo server).
+The request appears in the Request Log immediately over SSE. Select it to inspect headers, query parameters, and body, or open the **Replay** tab to forward it to another endpoint. Replay accepts public `http://` or `https://` URLs; local and private targets also work when `ALLOW_PRIVATE_REPLAY=true` is set (enabled by default in local Docker Compose).
 
 ## Configuration
 
@@ -62,6 +63,7 @@ The request appears in the Request Log immediately over SSE. Select it to inspec
 | --- | --- | --- |
 | `REDIS_URL` | Backend `.env` | Required. Redis connection URL, e.g. `redis://localhost:6379/0`. |
 | `VITE_BACKEND_URL` | `frontend/.env` or Docker build arg | Required at frontend build time. Base URL of the backend API, SSE stream, and hook endpoints, e.g. `http://localhost:8008` or your deployed backend URL. |
+| `ALLOW_PRIVATE_REPLAY` | Backend env | Optional, default `false`. When `true`, replay may also target loopback, RFC1918 private, CGNAT (`100.64.0.0/10`), and IPv6 ULA (`fc00::/7`) addresses. Link-local/metadata (`169.254.0.0/16`, `fe80::/10`), multicast, and reserved ranges stay blocked. Enable only for trusted local use. |
 | CORS origins | `app/main.py` | Hosted frontend origins allowed to call the backend (`https://hookre.vercel.app`, `https://hookre.pages.dev`). Add your own frontend origin if deploying separately. |
 
 ## API overview
@@ -96,7 +98,8 @@ Captured request fields: `id`, `hook_id`, `timestamp`, `method`, `url`, `path`, 
 - Each hook keeps at most the **newest 100 requests** (`LTRIM`).
 - Request bodies larger than **1 MiB** are rejected during ingestion with `413`.
 - Replay responses larger than **1 MiB** fail cleanly; outbound replay timeout is 10 seconds.
-- There is **no authentication**; Run it only in trusted environments or add your own access controls and network restrictions before exposing it publicly.
+- Replay is protected against SSRF: by default only `http://` and `https://` URLs that resolve exclusively to public IP addresses are allowed. Localhost, private, link-local/metadata, multicast, reserved, and special-purpose ranges are rejected; redirects are not followed, the destination is pinned to the vetted IP, and environment proxies are ignored. Local development can opt in with `ALLOW_PRIVATE_REPLAY=true` to permit loopback/private/ULA/CGNAT targets while still blocking metadata and other dangerous ranges.
+- There is **no authentication** in this MVP. Run it only in trusted environments or add your own access controls before exposing it publicly.
 
 ## Project structure
 

@@ -210,7 +210,7 @@ export function ReplayPanel({ record }: ReplayPanelProps) {
                 type="text"
                 value={targetUrl}
                 onChange={(e) => setTargetUrl(e.target.value)}
-                placeholder="http://localhost:9000/webhook"
+                placeholder="https://example.com/webhook"
                 className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-paper-bright placeholder:text-ash-text focus:outline-none"
               />
             </div>

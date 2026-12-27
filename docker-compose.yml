@@ -10,11 +10,15 @@ services:
       retries: 10
 
   app:
-    build: .
+    build:
+      context: .
+      args:
+        VITE_BACKEND_URL: ${VITE_BACKEND_URL:-http://localhost:8008}
     ports:
       - "8008:8008"
     environment:
       REDIS_URL: redis://redis:6379/0
+      ALLOW_PRIVATE_REPLAY: ${ALLOW_PRIVATE_REPLAY:-true}
     depends_on:
       redis:
         condition: service_healthy

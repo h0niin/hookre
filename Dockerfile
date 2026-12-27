@@ -1,4 +1,6 @@
 FROM node:22-alpine AS frontend
+ARG VITE_BACKEND_URL=http://localhost:8008
+ENV VITE_BACKEND_URL=$VITE_BACKEND_URL
 WORKDIR /frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci

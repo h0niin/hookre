@@ -1,19 +1,105 @@
 @import "tailwindcss";
 
-/*
- * Webhook Inspector — Convex-Inspired Design System
- *
- * Reconciled from the actual Convex website recording (convex.mp4) and
- * the supplied reference files under .agents/skills/convex-frontend-design/references/.
- *
- * Key discrepancy resolved:
- *   The extracted JSON/CSS tokens listed cool neutral greys (#f6f6f6, #e5e5e5)
- *   and lilac wash (#f7f1ff), whereas the actual Convex recording uses warm
- *   ivory parchment (#f4edd8 / #efe9d8), deep olive-charcoal (#3d3e30 / #434434),
- *   warm copper bezels (#c38d6d), terracotta-ember pills (#e05e30), and warm
- *   obsidian code editors (#1b191c / #141413) with moss row highlights (#2a4f12).
- *   Semantic token names are preserved while values are calibrated to the recording.
- */
+/* ---------------------------------------------------------------------------
+ * Convex typefaces — self-hosted WOFF2
+ * GT America · IBM Plex Mono · VCR OSD Mono · Publico Headline · Neue Haas Grotesk Display
+ * ------------------------------------------------------------------------- */
+@font-face {
+  font-family: "gtAmerica";
+  src: url("/fonts/GT_America_Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "gtAmerica";
+  src: url("/fonts/GT_America_Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "gtAmerica";
+  src: url("/fonts/GT_America_Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "gtAmerica";
+  src: url("/fonts/GT_America_Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "gtAmerica";
+  src: url("/fonts/GT_America_Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "vcr";
+  src: url("/fonts/VCR_OSD_Mono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "publico";
+  src: url("/fonts/PublicoHeadline_Roman.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "publico";
+  src: url("/fonts/PublicoHeadline_Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "plex";
+  src: url("/fonts/IBM_Plex_Mono_Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "plex";
+  src: url("/fonts/IBM_Plex_Mono_Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "plex";
+  src: url("/fonts/IBM_Plex_Mono_Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "neue-haas-grotesk-display";
+  src: url("/fonts/NeueHaasGroteskDisplay_Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   /* Core Light Parchment & Paper Surfaces */
   --color-cream-surface: #f4edd8;
@@ -61,19 +147,76 @@
   --color-canary-yellow: #f8e67a;
   --color-dusk-gradient: #221f1d;
 
-  /* Typography — Font Families (Inter & JetBrains Mono as documented substitutes) */
-  --font-gt-america: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Typography — Font Families (Convex typefaces, self-hosted) */
+  --font-gt-america: "gtAmerica", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-neue-haas-display: "neue-haas-grotesk-display", "gtAmerica", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-vcr: "vcr", "plex", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-publico: "publico", Georgia, "Times New Roman", serif;
+  --font-plex: "plex", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-monospace: var(--font-plex);
   --font-sans: var(--font-gt-america);
   --font-mono: var(--font-monospace);
 
-  /* Typography — Scale */
-  --text-caption: 10px;
-  --text-body: 14px;
-  --text-body-lg: 16px;
-  --text-subheading: 20px;
-  --text-heading: 36px;
-  --text-heading-lg: 44px;
+  /* Typography — Scale (Convex) */
+  --text-headline-display: 60px;
+  --text-headline-display--line-height: 72px;
+  --text-headline-display--letter-spacing: -0.04em;
+  --text-headline-display--font-weight: 900;
+
+  --text-headline-lg: 48px;
+  --text-headline-lg--line-height: 58px;
+  --text-headline-lg--letter-spacing: -0.035em;
+  --text-headline-lg--font-weight: 900;
+
+  --text-headline-md: 46px;
+  --text-headline-md--line-height: 55px;
+  --text-headline-md--letter-spacing: 0.02em;
+  --text-headline-md--font-weight: 400;
+
+  --text-headline-sm: 35px;
+  --text-headline-sm--line-height: 42px;
+  --text-headline-sm--letter-spacing: 0em;
+  --text-headline-sm--font-weight: 400;
+
+  --text-subhead-md: 26px;
+  --text-subhead-md--line-height: 31px;
+  --text-subhead-md--letter-spacing: 0em;
+  --text-subhead-md--font-weight: 400;
+
+  --text-body-lg: 20px;
+  --text-body-lg--line-height: 30px;
+  --text-body-lg--letter-spacing: 0em;
+  --text-body-lg--font-weight: 300;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0em;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0em;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 16px;
+  --text-label-lg--line-height: 24px;
+  --text-label-lg--letter-spacing: 0em;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: 14px;
+  --text-label-md--line-height: 20px;
+  --text-label-md--letter-spacing: 0em;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.08em;
+  --text-label-sm--font-weight: 500;
+
+  --text-micro-ui: 12px;
+  --text-micro-ui--line-height: 16px;
+  --text-micro-ui--letter-spacing: 0.08em;
+  --text-micro-ui--font-weight: 400;
 
   /* Border Radius */
   --radius-md: 4px;
@@ -111,10 +254,9 @@
   body {
     font-family: var(--font-gt-america);
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 20px;
     background-color: var(--color-cream-surface);
     color: var(--color-ink-black);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   code,
@@ -130,7 +272,7 @@
   }
 }
 
-/* Signature Convex surfaces drawn directly from the recording */
+
 .surface-olive {
   background-color: var(--color-olive-surface);
   background-image: var(--gradient-olive-shell);

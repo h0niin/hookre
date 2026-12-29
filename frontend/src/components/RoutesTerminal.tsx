@@ -100,7 +100,7 @@ export function RoutesTerminal() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="font-mono text-caption uppercase tracking-wider text-ash-text">
+          <span className="font-mono text-label-sm uppercase text-ash-text">
             {/* FastAPI backend */}
           </span>
           <button

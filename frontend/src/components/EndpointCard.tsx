@@ -37,7 +37,7 @@ export function EndpointCard({ hookId }: EndpointCardProps) {
       <div className="space-y-2.5 p-3.5 sm:px-4 sm:py-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <span className="rounded-[4px] border border-copper/55 bg-obsidian px-2 py-0.5 font-mono text-caption font-medium uppercase leading-none tracking-[0.06em] text-copper-soft">
+            <span className="rounded-[4px] border border-copper/55 bg-obsidian px-2 py-0.5 font-vcr text-micro-ui uppercase leading-none text-copper-soft">
               Endpoint
             </span>
             <button

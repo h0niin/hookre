@@ -53,7 +53,7 @@ export function Header({ connectionState, activeHookId, onOpenSidebar }: HeaderP
         </button>
 
         <div className="flex min-w-0 items-center gap-2 text-[13px]">
-          <span className="text-caption font-medium uppercase tracking-[0.06em] text-fog-text">
+          <span className="text-label-sm uppercase text-fog-text">
             Workspace
           </span>
           <span className="text-warm-border" aria-hidden="true">

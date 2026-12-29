@@ -52,12 +52,12 @@ export function EmptyWorkspace({
       <div className="mx-auto grid w-full max-w-290 grid-cols-1 items-center gap-10 px-6 py-10 sm:px-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14 lg:py-12">
         {/* Left editorial column */}
         <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-[4px] border border-warm-border bg-paper-bright px-2.5 py-1 text-caption font-medium uppercase leading-none tracking-[0.06em] text-olive-deep">
+          <div className="inline-flex items-center gap-2 rounded-[4px] border border-warm-border bg-paper-bright px-2.5 py-1 text-label-sm uppercase leading-none text-olive-deep">
             <span className="h-1.5 w-1.5 rounded-full bg-ember-orange" aria-hidden="true" />
             Webhook Inspector & Replayer
           </div>
 
-          <h1 className="text-[38px] font-bold leading-[1.06] tracking-[-0.035em] text-ink-black sm:text-[46px]">
+          <h1 className="font-neue-haas-display text-[38px] font-black leading-[1.06] tracking-[-0.04em] text-ink-black sm:text-headline-lg">
             <GradientText
               colors={["#141413", "#e05e30", "#c38d6d", "#434434"]}
               animationSpeed={7}
@@ -69,7 +69,7 @@ export function EmptyWorkspace({
             </GradientText>
           </h1>
 
-          <p className="max-w-110 text-body-lg leading-[1.55] text-slate-text">
+          <p className="max-w-110 text-body-lg text-slate-text">
             Spin up a disposable webhook endpoint, stream incoming requests in real time over SSE,
             and inspect headers, query parameters, and payloads inside a dedicated editor.
           </p>
@@ -143,19 +143,19 @@ export function EmptyWorkspace({
           {/* Crisp technical ledger strip */}
           <div className="grid grid-cols-3 gap-4 border-warm-border/70 pt-5">
             <div>
-              <div className="font-mono text-body font-medium text-ink-black">24h</div>
+              <div className="font-mono text-label-md text-ink-black">24h</div>
               <div className="mt-0.5 text-[11px] uppercase tracking-wider text-slate-text">
                 Redis TTL
               </div>
             </div>
             <div>
-              <div className="font-mono text-body font-medium text-ink-black">100 req</div>
+              <div className="font-mono text-label-md text-ink-black">100 req</div>
               <div className="mt-0.5 text-[11px] uppercase tracking-wider text-slate-text">
                 Per hook
               </div>
             </div>
             <div>
-              <div className="font-mono text-body font-medium text-ink-black">1 MiB</div>
+              <div className="font-mono text-label-md text-ink-black">1 MiB</div>
               <div className="mt-0.5 text-[11px] uppercase tracking-wider text-slate-text">
                 Body limit
               </div>

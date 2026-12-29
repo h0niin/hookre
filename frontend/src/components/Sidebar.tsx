@@ -98,7 +98,7 @@ export function Sidebar({
         <form onSubmit={handleLoadSubmit} className="space-y-1.5">
           <label
             htmlFor="load-hook-id"
-            className="block text-caption font-medium uppercase tracking-[0.06em] text-cream-surface/70"
+            className="block text-label-sm uppercase text-cream-surface/70"
           >
             Open existing hook
           </label>
@@ -133,10 +133,10 @@ export function Sidebar({
 
       {/* Saved hooks header */}
       <div className="flex items-center justify-between px-4 pt-4 pb-2">
-        <h2 className="text-caption font-medium uppercase tracking-[0.06em] text-cream-surface/85">
+        <h2 className="text-label-sm uppercase text-cream-surface/85">
           Saved hooks
         </h2>
-        <span className="rounded-[4px] border border-olive-border bg-olive-deep px-1.5 py-0.5 font-mono text-caption leading-none text-cream-surface/85 tabular-nums">
+        <span className="rounded-[4px] border border-olive-border bg-olive-deep px-1.5 py-0.5 font-mono text-label-sm leading-none text-cream-surface/85 tabular-nums">
           {savedHooks.length}
         </span>
       </div>
@@ -191,7 +191,7 @@ export function Sidebar({
                       {typeof count === "number" && (
                         <span
                           className={[
-                            "shrink-0 rounded-full px-1.5 py-0.5 font-mono text-caption leading-none tabular-nums",
+                            "shrink-0 rounded-full px-1.5 py-0.5 font-mono text-label-sm leading-none tabular-nums",
                             isSelected
                               ? "bg-copper/25 text-copper-soft"
                               : "bg-olive-deep text-cream-surface/75",

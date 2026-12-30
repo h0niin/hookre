@@ -1,18 +1,9 @@
 # Webhook Inspector & Replayer
 
-A simple webhook inspector and replayer. Create a hook, send any HTTP request to its catch-all URL, inspect the captured payload live in your browser, and replay it to another endpoint when you need to debug an integration.
+A simple webhook inspector and replayer. 
+Create a hook, send any HTTP request to its catch-all URL, inspect the captured payload in your browser, and replay it to another endpoint when you need to debug an integration.
 
 **Live demo:** [https://hookre.pages.dev](https://hookre.pages.dev)
-
-## Features
-
-- **Multiple hooks**: create hooks on demand, switch between them from the sidebar, and open separate hooks in different browser tabs via the `?hook=` URL parameter.
-- **Catch-all ingestion**: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, and `OPTIONS` requests are captured with method, path, query parameters, headers, content type, and raw body.
-- **Live updates**: new requests stream into the UI over Server-Sent Events (SSE) without refreshing.
-- **Fast search and filtering**: filter by HTTP method and search across path, query string, request ID, content type, and body content.
-- **Request inspector**: inspect Overview, Body (formatted JSON or raw), Headers, Query, and Replay tabs.
-- **Request replay**: replay a captured request to another URL with optional header/body overrides and inspect the destination response.
-- **Redis-backed storage**: 24-hour TTL per key and the newest 100 requests per hook.
 
 ## Tech stack
 
@@ -32,16 +23,13 @@ docker compose up --build
 
 Open **http://localhost:8008**.
 
-- One `app` container builds and serves both the React frontend and the FastAPI backend on port `8008`.
-- One `redis` container runs on an internal Docker network with a persistent `redis-data` volume.
-- The frontend is built with `VITE_BACKEND_URL=http://localhost:8008` by default. To access it through another hostname or IP, rebuild with the matching URL:
-
+- `app` container builds and serves both the React frontend and the FastAPI backend on port `8008`.
+- `redis` container runs on an internal Docker network with a persistent `redis-data` volume.
+- frontend is built with `VITE_BACKEND_URL=http://localhost:8008` by default. To access it through another hostname or IP, rebuild with the matching URL:
 ```bash
 VITE_BACKEND_URL=http://192.168.1.10:8008 docker compose up --build
 ```
-
-- To inspect Redis: `docker compose exec redis redis-cli`
-- Local Compose sets `ALLOW_PRIVATE_REPLAY=true` so you can replay to services on your machine via `http://host.docker.internal:<port>/...` (or `http://localhost:<port>/...` for a service inside the app container). Run `ALLOW_PRIVATE_REPLAY=false docker compose up --build` to enforce public-only replay. Never enable private replay on a publicly reachable deployment.
+- Local Compose sets `ALLOW_PRIVATE_REPLAY=true` so you can replay to services on your machine via `http://host.docker.internal:<port>/...` (or `http://localhost:<port>/...` for a service inside the app container). Run `ALLOW_PRIVATE_REPLAY=false docker compose up --build` to enforce public-only replay.
 
 ## Send your first webhook
 
@@ -88,32 +76,28 @@ Replay request body:
 }
 ```
 
-`headers` and `body_base64` are optional; omitted values are taken from the stored request. The response contains the destination `status_code`, `headers`, `body_base64`, and `body_size`.
-
 Captured request fields: `id`, `hook_id`, `timestamp`, `method`, `url`, `path`, `query`, `query_params`, `headers`, `content_type`, `body_base64`, `body_size`.
 
-## Data retention, limits, and security
+## Limits
 
 - Stored hooks, requests, and history expire after **24 hours**.
-- Each hook keeps at most the **newest 100 requests** (`LTRIM`).
+- Each hook keeps at most the **newest 100 requests**.
 - Request bodies larger than **1 MiB** are rejected during ingestion with `413`.
-- Replay responses larger than **1 MiB** fail cleanly; outbound replay timeout is 10 seconds.
-- Replay is protected against SSRF: by default only `http://` and `https://` URLs that resolve exclusively to public IP addresses are allowed. Localhost, private, link-local/metadata, multicast, reserved, and special-purpose ranges are rejected; redirects are not followed, the destination is pinned to the vetted IP, and environment proxies are ignored. Local development can opt in with `ALLOW_PRIVATE_REPLAY=true` to permit loopback/private/ULA/CGNAT targets while still blocking metadata and other dangerous ranges.
-- There is **no authentication** in this MVP. Run it only in trusted environments or add your own access controls before exposing it publicly.
+- Replay is protected against SSRF: by default only `http://` and `https://` URLs that resolve exclusively to public IP addresses are allowed.
+- Local development can opt in with `ALLOW_PRIVATE_REPLAY=true` to permit private targets while still blocking other dangerous ranges.
 
 ## Project structure
 
 ```text
 app/                 FastAPI backend
-  main.py            App factory, CORS, static frontend/SPA serving
+  main.py            App factory, CORS
   routes.py          API, ingestion, SSE, and replay routes
-  capture.py         Request body capture and 1 MiB limit
+  capture.py         Request body capture
   replay.py          Outbound replay and header/response handling
-  storage.py         Redis storage, TTL, and 100-request retention
-  events.py          In-process EventBus for SSE
-frontend/            React + TypeScript + Vite frontend
+  storage.py         Redis storage, TTL, and retention
+  events.py          EventBus for SSE
+frontend/            React + TypeScript + Vite 
   src/               UI components, hooks, API client, filters
-  dist/              Production build served by FastAPI (generated)
 Dockerfile           Multi-stage frontend build + Python runtime
 docker-compose.yml   App + Redis local stack
 ```

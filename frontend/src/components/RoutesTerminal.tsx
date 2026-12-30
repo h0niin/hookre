@@ -40,7 +40,7 @@ const ROUTES: RouteEntry[] = [
   },
 ];
 
-const STEP_DELAY_MS = 260;
+const STEP_DELAY_MS = 567;
 
 function prefersReducedMotion(): boolean {
   if (typeof window === "undefined" || !window.matchMedia) return false;
@@ -127,7 +127,7 @@ export function RoutesTerminal() {
             <div
               key={line.path}
               style={{
-                transitionDuration: "280ms",
+                transitionDuration: "467ms",
                 transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
               }}
               className={[

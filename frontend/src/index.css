@@ -283,14 +283,6 @@
   background-image: var(--gradient-dusk-gradient);
 }
 
-.surface-grid-ivory {
-  background-color: var(--color-parchment-grid);
-  background-image:
-    linear-gradient(to right, rgba(61, 62, 48, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(61, 62, 48, 0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
 .surface-grid-dark {
   background-color: #141312;
   background-image:

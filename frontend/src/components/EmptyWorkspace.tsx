@@ -3,6 +3,7 @@ import { type FormEvent, useState } from "react";
 import { RoutesTerminal } from "./RoutesTerminal";
 import ArrowFillButton from "./ui/arrow-fill-button";
 import GradientText from "./ui/GradientText";
+import KineticGrid from "./ui/kinetic-grid";
 import { ShinyButton } from "./ui/shiny-button";
 
 interface EmptyWorkspaceProps {
@@ -35,7 +36,8 @@ export function EmptyWorkspace({
   };
 
   return (
-    <div className="surface-grid-ivory relative flex flex-1 overflow-y-auto">
+    <KineticGrid className="flex-1">
+      <div className="relative h-full w-full overflow-y-auto">
       {/* Subtle geometric copper/olive pixel accents echoing Convex's grid motif */}
       <div className="pointer-events-none absolute right-8 top-8 hidden gap-1 lg:grid lg:grid-cols-3" aria-hidden="true">
         <span className="h-2.5 w-2.5 bg-ink-black" />
@@ -49,7 +51,7 @@ export function EmptyWorkspace({
         <span className="h-2.5 w-2.5 bg-ink-black" />
       </div>
 
-      <div className="mx-auto grid w-full max-w-290 grid-cols-1 items-center gap-10 px-6 py-10 sm:px-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14 lg:py-12">
+      <div className="mx-auto grid min-h-full w-full max-w-290 grid-cols-1 items-center gap-10 px-6 py-10 sm:px-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14 lg:py-12">
         {/* Left editorial column */}
         <div className="space-y-6">
           <div className="inline-flex items-center gap-2 rounded-[4px] border border-warm-border bg-paper-bright px-2.5 py-1 text-label-sm uppercase leading-none text-olive-deep">
@@ -166,6 +168,7 @@ export function EmptyWorkspace({
         {/* Right copper-bezeled obsidian routes terminal */}
         <RoutesTerminal />
       </div>
-    </div >
+      </div>
+    </KineticGrid>
   );
 }

@@ -4,6 +4,7 @@ import { requestMatchesFilters, requestMatchesSearch } from "../lib/filters";
 import { formatBytes, formatContentTypeShort, formatShortTime } from "../lib/format";
 import type { CapturedRequest, RequestFilters } from "../types/webhook";
 import { MethodBadge } from "./MethodBadge";
+import KineticGrid from "./ui/kinetic-grid";
 import { ShinyButton } from "./ui/shiny-button";
 
 interface RequestListProps {
@@ -136,56 +137,60 @@ export function RequestList({
             ))}
           </div>
         ) : error ? (
-          <div className="surface-grid-ivory flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-ember-orange/50 bg-ember-orange/15 text-ember-solid">
-              <AlertCircle className="h-4 w-4" strokeWidth={1.75} />
+          <KineticGrid className="h-full">
+            <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-ember-orange/50 bg-ember-orange/15 text-ember-solid">
+                <AlertCircle className="h-4 w-4" strokeWidth={1.75} />
+              </div>
+              <div className="space-y-1">
+                <p className="text-[14px] font-bold text-ink-black">
+                  {notFound ? "Hook not found" : "Could not load requests"}
+                </p>
+                <p className="max-w-[230px] text-[12px] leading-[1.45] text-slate-text">{error}</p>
+              </div>
+              {notFound ? (
+                <ShinyButton
+                  label="Create new hook"
+                  onClick={onCreateHook}
+                  size="sm"
+                  fillColor="#141413"
+                  labelColor="#fdfbf4"
+                  accentColor="#e05e30"
+                  accentSoftColor="#d7ab8f"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={onRefresh}
+                  className="cursor-pointer rounded-full border border-ink-black bg-paper-bright px-4 py-1.5 text-[13px] font-medium text-ink-black transition-colors hover:bg-cream-surface"
+                >
+                  Retry
+                </button>
+              )}
             </div>
-            <div className="space-y-1">
-              <p className="text-[14px] font-bold text-ink-black">
-                {notFound ? "Hook not found" : "Could not load requests"}
-              </p>
-              <p className="max-w-[230px] text-[12px] leading-[1.45] text-slate-text">{error}</p>
-            </div>
-            {notFound ? (
-              <ShinyButton
-                label="Create new hook"
-                onClick={onCreateHook}
-                size="sm"
-                fillColor="#141413"
-                labelColor="#fdfbf4"
-                accentColor="#e05e30"
-                accentSoftColor="#d7ab8f"
-              />
-            ) : (
-              <button
-                type="button"
-                onClick={onRefresh}
-                className="cursor-pointer rounded-full border border-ink-black bg-paper-bright px-4 py-1.5 text-[13px] font-medium text-ink-black transition-colors hover:bg-cream-surface"
-              >
-                Retry
-              </button>
-            )}
-          </div>
+          </KineticGrid>
         ) : requests.length === 0 ? (
-          <div className="surface-grid-ivory flex h-full flex-col items-center justify-center gap-2 p-6 text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-warm-border bg-paper-bright px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-olive-deep">
-              <span
-                className={[
-                  "h-1.5 w-1.5 rounded-full",
-                  sseConnected ? "bg-moss" : "bg-ember-orange",
-                ].join(" ")}
-                aria-hidden="true"
-              />
-              {sseConnected ? "Listening live" : "Awaiting traffic"}
-            </span>
-            <p className="mt-1 text-[15px] font-bold tracking-[-0.015em] text-ink-black">
-              No requests captured yet
-            </p>
-            <p className="max-w-[230px] text-[12px] leading-[1.5] text-slate-text">
-              Send any HTTP request to the endpoint URL above and it will stream right into this
-              log.
-            </p>
-          </div>
+          <KineticGrid className="h-full">
+            <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-warm-border bg-paper-bright px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-olive-deep">
+                <span
+                  className={[
+                    "h-1.5 w-1.5 rounded-full",
+                    sseConnected ? "bg-moss" : "bg-ember-orange",
+                  ].join(" ")}
+                  aria-hidden="true"
+                />
+                {sseConnected ? "Listening live" : "Awaiting traffic"}
+              </span>
+              <p className="mt-1 text-[15px] font-bold tracking-[-0.015em] text-ink-black">
+                No requests captured yet
+              </p>
+              <p className="max-w-[230px] text-[12px] leading-[1.5] text-slate-text">
+                Send any HTTP request to the endpoint URL above and it will stream right into this
+                log.
+              </p>
+            </div>
+          </KineticGrid>
         ) : filtered.length === 0 ? (
           <div className="p-6 text-center text-[13px] text-slate-text">
             No captured requests match your filter.
